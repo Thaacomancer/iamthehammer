@@ -2,6 +2,7 @@ import { playSfx } from './audio.js';
 
 export class Combat {
   projectiles = [];
+  totalScore = { r: 0, b: 0 };
 
   constructor({ addFloatText, spark }) {
     this.addFloatText = addFloatText;
@@ -51,6 +52,7 @@ export class Combat {
     const dealt = amount * Math.max(0.2, multiplier);
     target.hp -= dealt;
     this.stats[unit.team + 'Dmg'] += dealt;
+    this.totalScore[unit.team] += dealt * 0.1;
     if (unit.has && unit.type === 'berserker') unit.hp = Math.min(unit.max, unit.hp + dealt * 0.08);
     if (dealt >= 8 || critical) {
       this.addFloatText(target.x + (Math.random() - 0.5) * 14, target.y - target.r - 8,
