@@ -4,224 +4,352 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Crónicas do Tasco &amp; Relíquia Eterna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=MedievalSharp&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --accent: #e74c3c; --bg-tint: #1e1210; --gold: #d4af37;
-      --panel: rgba(20, 16, 13, 0.92); --border: rgba(212, 175, 55, 0.28);
-      --text: #f0e6d2; --muted: #b7aa92;
+      --accent: #e74c3c;
+      --bg-tint: #1e1210;
+      --gold: #c9a24b;
+      --panel: rgba(22, 18, 14, 0.94);
+      --border: rgba(201, 162, 75, 0.25);
+      --text: #efe5d0;
+      --muted: #b5a78e;
+      --btn-bg: #282420;
+      --btn-hover: #332e29;
+      --btn-sel: #3d3424;
+      --btn-border: #8c6d32;
+      --btn-hover-border: #d4af37;
+      --btn-sel-border: #f5c242;
+      --btn-color: #e8dec8;
+      --btn-sel-color: #fff2cc;
+      --font-ui: "MedievalSharp", "Cinzel", Georgia, serif;
+      --font-body: "Cinzel", Georgia, "Times New Roman", serif;
     }
+
     * { box-sizing: border-box; }
+
     body {
-      margin: 0; min-height: 100vh;
+      margin: 0;
+      min-height: 100vh;
       background: radial-gradient(circle at top, var(--bg-tint) 0%, #0b0908 75%);
-      color: var(--text); font-family: Georgia, "Times New Roman", serif;
-      display: flex; flex-direction: column; align-items: center;
-      padding: 12px 14px 20px; gap: 10px;
+      color: var(--text);
+      font-family: var(--font-body);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 14px 22px;
+      gap: 10px;
+      transition: background 0.2s ease, color 0.15s ease;
     }
+
+    /* Esquemas de cores partilhados entre Modo Normal e Modo RETRO */
+    body[data-btn-style="iron-brass"] {
+      --btn-bg: #282420; --btn-hover: #332e29; --btn-sel: #3d3424;
+      --btn-border: #8c6d32; --btn-hover-border: #d4af37; --btn-sel-border: #f5c242;
+      --btn-color: #e8dec8; --btn-sel-color: #fff2cc;
+    }
+    body[data-btn-style="classic"] {
+      --btn-bg: #231c16; --btn-hover: #2d241c; --btn-sel: #36291c;
+      --btn-border: #6d5832; --btn-hover-border: #c9a24b; --btn-sel-border: #e6be5a;
+      --btn-color: #efe5d0; --btn-sel-color: #fff3d1;
+    }
+    body[data-btn-style="parchment"] {
+      --btn-bg: #382c1e; --btn-hover: #453625; --btn-sel: #52402b;
+      --btn-border: #9e7d3e; --btn-hover-border: #e5c16c; --btn-sel-border: #ffd670;
+      --btn-color: #f4e7cb; --btn-sel-color: #fff7e0;
+    }
+    body[data-btn-style="blood-embers"] {
+      --btn-bg: #2c1412; --btn-hover: #3a1916; --btn-sel: #471d18;
+      --btn-border: #8e2d24; --btn-hover-border: #e05a47; --btn-sel-border: #ff9e44;
+      --btn-color: #f5ded8; --btn-sel-color: #fff0e5;
+    }
+    body[data-btn-style="wine-vomit"] {
+      --btn-bg: #331422; --btn-hover: #2b2919; --btn-sel: #3d361c;
+      --btn-border: #7e8f29; --btn-hover-border: #b7cc3b; --btn-sel-border: #d2e84b;
+      --btn-color: #eef0d8; --btn-sel-color: #f8fce3;
+    }
+    body[data-btn-style="piss-poop"] {
+      --btn-bg: #332312; --btn-hover: #423315; --btn-sel: #4f3e17;
+      --btn-border: #9c8123; --btn-hover-border: #d9b832; --btn-sel-border: #f2d23d;
+      --btn-color: #f3e7bc; --btn-sel-color: #fff9db;
+    }
+    body[data-btn-style="beer-cigs"] {
+      --btn-bg: #2b2623; --btn-hover: #36302c; --btn-sel: #453924;
+      --btn-border: #9e8144; --btn-hover-border: #e6ac3c; --btn-sel-border: #ffca57;
+      --btn-color: #efe7da; --btn-sel-color: #fff6df;
+    }
+    body[data-btn-style="weed-speed"] {
+      --btn-bg: #1a2920; --btn-hover: #22342a; --btn-sel: #283f31;
+      --btn-border: #4e9458; --btn-hover-border: #c8f2dc; --btn-sel-border: #ffffff;
+      --btn-color: #e8f4ec; --btn-sel-color: #ffffff;
+    }
+
     .hud-top, .hud-bottom {
-      width: 100%; max-width: 1100px; background: var(--panel);
-      border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      width: 100%;
+      max-width: 1100px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
     }
-    .hud-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 13.5px; }
-    .stat-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    .hud-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .stat-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
     .stat b { color: var(--gold); }
     .g { color: #58d68d; font-weight: bold; }
     .r { color: #ec7063; font-weight: bold; }
 
-    /* Base comum dos botões */
+    /* Estilo seco/flat inspirado no RuneScape */
     button, select {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 12.5px;
-      border-radius: 7px;
-      padding: 7px 11px;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      line-height: 1.25;
+      border-radius: 4px;
+      padding: 5px 9px;
       cursor: pointer;
-      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-    }
-    button:active:not(:disabled) { transform: translateY(1px); }
-    button:disabled, select:disabled { opacity: 0.42; cursor: not-allowed; }
-
-    /* 1. Clássico Original */
-    body[data-btn-style="classic"] button,
-    body[data-btn-style="classic"] select {
-      background: linear-gradient(180deg, #2b221a, #191410);
-      color: var(--text);
-      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: var(--btn-bg);
+      color: var(--btn-color);
+      border: 1px solid var(--btn-border);
       box-shadow: none;
-    }
-    body[data-btn-style="classic"] button:hover:not(:disabled),
-    body[data-btn-style="classic"] select:hover:not(:disabled) {
-      border-color: var(--accent);
-    }
-    body[data-btn-style="classic"] button.sel {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 1px var(--gold), inset 0 0 12px rgba(212, 175, 55, 0.22);
-      background: linear-gradient(180deg, #3c2e1e, #221911);
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.85);
+      transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
     }
 
-    /* 2. Ferro Forjado & Latão */
-    body[data-btn-style="iron-brass"] button,
-    body[data-btn-style="iron-brass"] select {
-      background: linear-gradient(180deg, #362a1e 0%, #1f1711 55%, #140f0b 100%);
-      color: #f4e8cf;
-      border: 1px solid #9a7930;
-      box-shadow: inset 0 1px 0 rgba(255, 226, 155, 0.2), 0 2px 5px rgba(0, 0, 0, 0.55);
-    }
-    body[data-btn-style="iron-brass"] button:hover:not(:disabled),
-    body[data-btn-style="iron-brass"] select:hover:not(:disabled) {
-      border-color: #e6be5a;
-      box-shadow: inset 0 1px 0 rgba(255, 236, 180, 0.3), 0 0 8px rgba(212, 175, 55, 0.22);
-    }
-    body[data-btn-style="iron-brass"] button.sel {
-      border-color: #f5c242;
-      background: linear-gradient(180deg, #4b3923 0%, #271c12 100%);
-      box-shadow: 0 0 0 1px #f5c242, inset 0 0 12px rgba(245, 194, 66, 0.24);
+    button:hover:not(:disabled), select:hover:not(:disabled) {
+      border-color: var(--btn-hover-border);
+      background: var(--btn-hover);
     }
 
-    /* 3. Pergaminho da Taverna */
-    body[data-btn-style="parchment"] button,
-    body[data-btn-style="parchment"] select {
-      background: linear-gradient(180deg, #473726 0%, #332619 100%);
-      color: #f7ebd2;
-      border: 1px solid #b89448;
-      box-shadow: inset 0 1px 0 rgba(255, 241, 204, 0.18), 0 2px 4px rgba(0, 0, 0, 0.45);
-    }
-    body[data-btn-style="parchment"] button:hover:not(:disabled),
-    body[data-btn-style="parchment"] select:hover:not(:disabled) {
-      border-color: #f2cf7e;
-      background: linear-gradient(180deg, #56432e 0%, #3b2c1d 100%);
-    }
-    body[data-btn-style="parchment"] button.sel {
-      border-color: #ffd97d;
-      background: linear-gradient(180deg, #695033 0%, #42301e 100%);
-      box-shadow: 0 0 0 1px #ffd97d, inset 0 0 10px rgba(255, 217, 125, 0.2);
-    }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:disabled, select:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    /* 4. Sangue & Brasas */
-    body[data-btn-style="blood-embers"] button,
-    body[data-btn-style="blood-embers"] select {
-      background: linear-gradient(180deg, #3a1815 0%, #1f0d0c 100%);
-      color: #f8e2dc;
-      border: 1px solid #a93226;
-      box-shadow: inset 0 1px 0 rgba(255, 138, 101, 0.18), 0 2px 5px rgba(0, 0, 0, 0.6);
-    }
-    body[data-btn-style="blood-embers"] button:hover:not(:disabled),
-    body[data-btn-style="blood-embers"] select:hover:not(:disabled) {
-      border-color: #ff7043;
-      box-shadow: inset 0 1px 0 rgba(255, 171, 145, 0.28), 0 0 8px rgba(231, 76, 60, 0.28);
-    }
-    body[data-btn-style="blood-embers"] button.sel {
-      border-color: #ffab40;
-      background: linear-gradient(180deg, #592118 0%, #2c110e 100%);
-      box-shadow: 0 0 0 1px #ffab40, inset 0 0 12px rgba(255, 112, 67, 0.25);
-    }
-
-    /* 5. Vinho e Vómito */
-    body[data-btn-style="wine-vomit"] button,
-    body[data-btn-style="wine-vomit"] select {
-      background: linear-gradient(180deg, #4b152b 0%, #2c1810 65%, #3d4716 100%);
-      color: #f3ead8;
-      border: 1px solid #96a832;
-      box-shadow: inset 0 1px 0 rgba(198, 224, 78, 0.22), 0 2px 5px rgba(0, 0, 0, 0.6);
-    }
-    body[data-btn-style="wine-vomit"] button:hover:not(:disabled),
-    body[data-btn-style="wine-vomit"] select:hover:not(:disabled) {
-      border-color: #c5dc44;
-      box-shadow: inset 0 1px 0 rgba(216, 238, 92, 0.35), 0 0 9px rgba(150, 168, 50, 0.28);
-    }
-    body[data-btn-style="wine-vomit"] button.sel {
-      border-color: #d9ee57;
-      background: linear-gradient(180deg, #641b39 0%, #4c591b 100%);
-      box-shadow: 0 0 0 1px #d9ee57, inset 0 0 12px rgba(197, 220, 68, 0.28);
-    }
-
-    /* 6. Xixi e Cóco */
-    body[data-btn-style="piss-poop"] button,
-    body[data-btn-style="piss-poop"] select {
-      background: linear-gradient(180deg, #6b5b14 0%, #3b2612 100%);
-      color: #f7efc8;
-      border: 1px solid #8c6227;
-      box-shadow: inset 0 1px 0 rgba(247, 223, 88, 0.24), 0 2px 5px rgba(0, 0, 0, 0.6);
-    }
-    body[data-btn-style="piss-poop"] button:hover:not(:disabled),
-    body[data-btn-style="piss-poop"] select:hover:not(:disabled) {
-      border-color: #e6c835;
-      box-shadow: inset 0 1px 0 rgba(255, 238, 120, 0.35), 0 0 8px rgba(230, 200, 53, 0.25);
-    }
-    body[data-btn-style="piss-poop"] button.sel {
-      border-color: #f7dc47;
-      background: linear-gradient(180deg, #877218 0%, #4d3116 100%);
-      box-shadow: 0 0 0 1px #f7dc47, inset 0 0 12px rgba(247, 220, 71, 0.25);
-    }
-
-    /* 7. Cerveja e Cigarros */
-    body[data-btn-style="beer-cigs"] button,
-    body[data-btn-style="beer-cigs"] select {
-      background: linear-gradient(180deg, #6e4514 0%, #382c25 65%, #2d3033 100%);
-      color: #f4ece1;
-      border: 1px solid #9ea4a8;
-      box-shadow: inset 0 1px 0 rgba(248, 196, 86, 0.28), 0 2px 5px rgba(0, 0, 0, 0.58);
-    }
-    body[data-btn-style="beer-cigs"] button:hover:not(:disabled),
-    body[data-btn-style="beer-cigs"] select:hover:not(:disabled) {
-      border-color: #f5b942;
-      box-shadow: inset 0 1px 0 rgba(255, 220, 130, 0.38), 0 0 8px rgba(245, 185, 66, 0.25);
-    }
-    body[data-btn-style="beer-cigs"] button.sel {
-      border-color: #ffd166;
-      background: linear-gradient(180deg, #8a5618 0%, #3d4247 100%);
-      box-shadow: 0 0 0 1px #ffd166, inset 0 0 12px rgba(245, 185, 66, 0.28);
-    }
-
-    /* 8. Ganzas e Speed */
-    body[data-btn-style="weed-speed"] button,
-    body[data-btn-style="weed-speed"] select {
-      background: linear-gradient(180deg, #1f4d28 0%, #17261b 65%, #2b3338 100%);
-      color: #eef7f0;
-      border: 1px solid #66bb6a;
-      box-shadow: inset 0 1px 0 rgba(235, 250, 245, 0.26), 0 2px 5px rgba(0, 0, 0, 0.6);
-    }
-    body[data-btn-style="weed-speed"] button:hover:not(:disabled),
-    body[data-btn-style="weed-speed"] select:hover:not(:disabled) {
-      border-color: #e0f7fa;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 0 9px rgba(102, 187, 106, 0.32);
-    }
-    body[data-btn-style="weed-speed"] button.sel {
-      border-color: #ffffff;
-      background: linear-gradient(180deg, #2b6b37 0%, #3a474f 100%);
-      box-shadow: 0 0 0 1px #ffffff, inset 0 0 12px rgba(129, 199, 132, 0.3);
+    button.sel {
+      border-color: var(--btn-sel-border);
+      background: var(--btn-sel);
+      color: var(--btn-sel-color);
     }
 
     #tbtn {
-      background: linear-gradient(180deg, var(--accent), #7c241b) !important;
-      border-color: rgba(255, 255, 255, 0.28) !important;
-      color: #fff !important;
+      background: #7d241b;
+      border-color: var(--btn-hover-border);
+      color: #fff5e4;
       font-weight: bold;
-      padding: 8px 15px;
+      padding: 6px 12px;
     }
 
-    .board-wrap { position: relative; width: 100%; max-width: 1100px; border-radius: 12px; overflow: hidden; border: 2px solid var(--border); background: #14100d; }
-    canvas { display: block; width: 100%; height: auto; }
-    .hud-bottom { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
+    #tbtn:hover:not(:disabled) { background: #962c21; }
+
+    #retro-btn.is-retro {
+      border-color: var(--btn-sel-border);
+      background: var(--btn-sel);
+      color: var(--btn-sel-color);
+    }
+
+    .board-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 1100px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #14100d;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .hud-bottom {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 12px;
+    }
+
     @media (max-width: 860px) { .hud-bottom { grid-template-columns: 1fr; } }
-    .panel-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .btn-desc { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
-    #log { width: 100%; max-width: 1100px; min-height: 36px; background: rgba(14,11,9,0.88); border: 1px solid rgba(212,175,55,0.18); border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #e8dcc4; }
-    #tip { position: fixed; display: none; pointer-events: none; z-index: 50; background: rgba(15,12,10,0.96); border: 1px solid var(--gold); border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.4; }
-    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+
+    .panel-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .btn-desc {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .log-bar {
+      width: 100%;
+      max-width: 1100px;
+      min-height: 38px;
+      background: rgba(16, 13, 10, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .random-art {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      border-radius: 4px;
+      border: 1px solid var(--btn-border);
+      background: var(--btn-bg);
+      padding: 2px;
+      object-fit: contain;
+    }
+
+    #log {
+      flex: 1;
+      font-size: 12.5px;
+      color: #e8dcc4;
+      line-height: 1.35;
+    }
+
+    #tip {
+      position: fixed;
+      display: none;
+      pointer-events: none;
+      z-index: 50;
+      background: rgba(15, 12, 10, 0.96);
+      border: 1px solid var(--btn-hover-border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
     #report-modal { display: none; }
-    .card { width: 100%; max-width: 540px; background: #191410; border: 1px solid var(--gold); border-radius: 12px; padding: 22px; text-align: center; }
-    .card h2, .card h3 { margin-top: 0; color: var(--gold); }
+
+    .card {
+      width: 100%;
+      max-width: 540px;
+      background: #191410;
+      border: 1px solid var(--btn-hover-border);
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card h2, .card h3 { margin-top: 0; color: var(--btn-sel-border); }
     .field { margin: 12px 0; text-align: left; }
     .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
     .field select { width: 100%; }
-    .choice-row { display: flex; gap: 12px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
-    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; text-align: left; font-size: 13px; }
-    .stat-box { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 10px; }
+    .choice-row { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; text-align: left; font-size: 12.5px; }
+    .stat-box { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 6px; padding: 10px; }
+
+    /* === MODO RETRO PIXELIZADO TIPO SPACE INVADERS (MANTENDO ESQUEMAS DE CORES) === */
+    body.retro-mode {
+      font-family: "Press Start 2P", "Courier New", monospace;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 2px, transparent 2px, transparent 6px),
+        radial-gradient(circle at top, var(--bg-tint) 0%, #070709 78%);
+      letter-spacing: 0.02em;
+    }
+
+    body.retro-mode .hud-top,
+    body.retro-mode .hud-bottom,
+    body.retro-mode .board-wrap,
+    body.retro-mode .log-bar,
+    body.retro-mode .card,
+    body.retro-mode .stat-box,
+    body.retro-mode #tip {
+      border-radius: 0 !important;
+      border-width: 2px;
+      border-color: var(--btn-border);
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.85);
+      background-color: rgba(11, 10, 14, 0.96);
+    }
+
+    body.retro-mode .hud-top { font-size: 9.5px; line-height: 1.5; }
+    body.retro-mode .panel-title { font-size: 8.5px; line-height: 1.5; }
+    body.retro-mode #log { font-size: 9.5px; line-height: 1.6; }
+    body.retro-mode #tip { font-size: 8.5px; line-height: 1.6; }
+    body.retro-mode .card h2, body.retro-mode .card h3 { font-size: 13px; line-height: 1.5; }
+    body.retro-mode .stats-grid { font-size: 9px; line-height: 1.6; }
+
+    body.retro-mode button,
+    body.retro-mode select {
+      font-family: "Press Start 2P", "Courier New", monospace;
+      font-size: 9px;
+      line-height: 1.45;
+      border-radius: 0 !important;
+      border-width: 2px;
+      padding: 6px 8px;
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.9);
+      text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.95);
+    }
+
+    body.retro-mode button:hover:not(:disabled),
+    body.retro-mode select:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.95);
+    }
+
+    body.retro-mode button:active:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.95);
+    }
+
+    body.retro-mode .btn-desc {
+      font-family: "Press Start 2P", "Courier New", monospace;
+      font-size: 7.5px;
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+
+    body.retro-mode canvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    body.retro-mode .random-art {
+      border-radius: 0 !important;
+      image-rendering: pixelated;
+    }
   </style>
 </head>
-<body data-btn-style="classic">
+<body data-btn-style="iron-brass">
   <div class="hud-top">
     <div class="stat-group">
       <div class="stat">Turno: <b id="tn">1</b></div>
@@ -239,16 +367,17 @@
         <option value="turn_limit">Vitória: 5 Turnos</option>
         <option value="mythic_hunt">Vitória: Caça à Mítica</option>
       </select>
-      <select id="btn-style-select" title="Estilo dos botões">
-        <option value="classic">Estilo: Clássico Original</option>
-        <option value="iron-brass">Estilo: Ferro Forjado &amp; Latão</option>
-        <option value="parchment">Estilo: Pergaminho da Taverna</option>
-        <option value="blood-embers">Estilo: Sangue &amp; Brasas</option>
-        <option value="wine-vomit">Estilo: Vinho e Vómito</option>
-        <option value="piss-poop">Estilo: Xixi e Cóco</option>
-        <option value="beer-cigs">Estilo: Cerveja e Cigarros</option>
-        <option value="weed-speed">Estilo: Ganzas e Speed</option>
+      <select id="btn-style-select" title="Esquema de cores">
+        <option value="iron-brass">Esquema: Ferro &amp; Latão</option>
+        <option value="classic">Esquema: Clássico Original</option>
+        <option value="parchment">Esquema: Pergaminho da Taverna</option>
+        <option value="blood-embers">Esquema: Sangue &amp; Brasas</option>
+        <option value="wine-vomit">Esquema: Vinho e Vómito</option>
+        <option value="piss-poop">Esquema: Xixi e Cóco</option>
+        <option value="beer-cigs">Esquema: Cerveja e Cigarros</option>
+        <option value="weed-speed">Esquema: Ganzas e Speed</option>
       </select>
+      <button id="retro-btn" type="button">👾 RETRO: OFF</button>
       <button id="mute-btn" type="button">🔊 Som: ON</button>
       <button id="tbtn" type="button">⚔️ INICIAR BATALHA</button>
     </div>
@@ -280,7 +409,10 @@
     </div>
   </div>
 
-  <div id="log">Escolhe a condição de vitória e a tua fação.</div>
+  <div class="log-bar">
+    <img id="random-art" class="random-art" alt="Emblema aleatório" src="" />
+    <div id="log">Escolhe a condição de vitória e a tua fação.</div>
+  </div>
   <div id="tip"></div>
 
   <div id="modal" class="overlay">
@@ -289,10 +421,10 @@
       <div class="field">
         <label for="win-mode-start">Condição de Vitória</label>
         <select id="win-mode-start">
-          <option value="annihilation">Aniquilação — Elimina todo o exército rival</option>
-          <option value="relic_control">Domínio da Relíquia — Acumula 180 pts com a Relíquia</option>
-          <option value="turn_limit">Duelo de 5 Turnos — Maior pontuação total ao fim de 5 turnos</option>
-          <option value="mythic_hunt">Caça à Mítica — Abate a Unidade Mítica inimiga (ou aniquila)</option>
+          <option value="annihilation">Aniquilação — Fode-los a todos e come-lhes o toucinho</option>
+          <option value="relic_control">Domínio da Relíquia — Agarra-te ao pau durante uma beca, cospe na mão para não arranhar tho.</option>
+          <option value="turn_limit">Duelo de 5 Turnos — Quem é o maior caralhudo da zona?</option>
+          <option value="mythic_hunt">Caça à Mítica — É o jogo da rata (ou aniquila)</option>
         </select>
       </div>
       <div class="choice-row">
@@ -304,7 +436,7 @@
 
   <div id="report-modal" class="overlay">
     <div class="card">
-      <h3 id="rep-title">Relatório do Turno</h3>
+      <h3 id="rep-title">Olha pá merda que fizestes</h3>
       <p id="rep-note" style="color:var(--muted);font-size:13px;"></p>
       <div class="stats-grid">
         <div class="stat-box"><b style="color:#e74c3c;">Legião do Grande Zé Bolas</b><br>Dano: <span id="rep-rdmg">0</span><br>Abates: <span id="rep-rkills">0</span><br>Sobreviventes: <span id="rep-rsurv">0</span></div>
@@ -317,15 +449,103 @@
   <script>
     (() => {
       const sel = document.getElementById('btn-style-select');
-      const saved = localStorage.getItem('tascoBtnStyle');
-      const initial = saved || document.body.dataset.btnStyle || 'classic';
-      document.body.dataset.btnStyle = initial;
+      const retroBtn = document.getElementById('retro-btn');
+      const artEl = document.getElementById('random-art');
+      const logEl = document.getElementById('log');
+      const canvas = document.getElementById('c');
+
+      const RANDOM_IMAGES = [
+        'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><rect x="10" y="2" width="4" height="14" fill="%23d4af37"/><rect x="6" y="14" width="12" height="3" fill="%23c9a24b"/><rect x="10" y="17" width="4" height="5" fill="%237a5230"/></svg>',
+        'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="14" rx="2" fill="%237d241b" stroke="%23d4af37" stroke-width="2"/><path d="M6 18 L12 22 L18 18 Z" fill="%237d241b" stroke="%23d4af37" stroke-width="1.5"/></svg>',
+        'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="12" fill="%23c87d20" stroke="%23f5c242" stroke-width="1.5"/><rect x="17" y="9" width="3" height="7" fill="none" stroke="%23f5c242" stroke-width="1.5"/><rect x="8" y="4" width="8" height="3" fill="%23fff3d1"/></svg>',
+        'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="12" fill="%233b3f45" stroke="%23b5a78e" stroke-width="1.5"/><rect x="19" y="9" width="3" height="6" fill="%2322252a"/><circle cx="12" cy="12" r="2" fill="%23e6be5a"/></svg>',
+        'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><rect x="6" y="4" width="2" height="2" fill="%2358d68d"/><rect x="16" y="4" width="2" height="2" fill="%2358d68d"/><rect x="8" y="6" width="8" height="2" fill="%2358d68d"/><rect x="6" y="8" width="12" height="6" fill="%2358d68d"/><rect x="8" y="10" width="2" height="2" fill="%230b0908"/><rect x="14" y="10" width="2" height="2" fill="%230b0908"/><rect x="4" y="14" width="4" height="2" fill="%2358d68d"/><rect x="16" y="14" width="4" height="2" fill="%2358d68d"/><rect x="6" y="16" width="2" height="2" fill="%2358d68d"/><rect x="16" y="16" width="2" height="2" fill="%2358d68d"/></svg>'
+      ];
+
+      function rollRandomArt() {
+        if (!artEl) return;
+        const pick = RANDOM_IMAGES[Math.floor(Math.random() * RANDOM_IMAGES.length)];
+        artEl.src = pick;
+      }
+
+      function applyStyle(styleVal) {
+        document.body.dataset.btnStyle = styleVal;
+        localStorage.setItem('tascoBtnStyle', styleVal);
+        rollRandomArt();
+      }
+
+      function applyRetro(isRetro) {
+        document.body.classList.toggle('retro-mode', isRetro);
+        localStorage.setItem('tascoRetroMode', isRetro ? '1' : '0');
+        if (retroBtn) {
+          retroBtn.textContent = isRetro ? '👾 RETRO: ON' : '👾 RETRO: OFF';
+          retroBtn.classList.toggle('is-retro', isRetro);
+        }
+        rollRandomArt();
+      }
+
+      // Grelha e sprites retro type Space Invaders sobre o canvas quando RETRO está ativo
+      function patchCanvasForRetro() {
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx || ctx.__retroPatched) return;
+        ctx.__retroPatched = true;
+
+        const origClearRect = ctx.clearRect.bind(ctx);
+        const origArc = ctx.arc.bind(ctx);
+
+        ctx.clearRect = function (x, y, w, h) {
+          origClearRect(x, y, w, h);
+          if (!document.body.classList.contains('retro-mode')) return;
+          ctx.save();
+          ctx.strokeStyle = 'rgba(201, 162, 75, 0.08)';
+          ctx.lineWidth = 1;
+          for (let gx = 0; gx <= w; gx += 22) {
+            ctx.beginPath();
+            ctx.moveTo(gx + 0.5, 0);
+            ctx.lineTo(gx + 0.5, h);
+            ctx.stroke();
+          }
+          for (let gy = 0; gy <= h; gy += 22) {
+            ctx.beginPath();
+            ctx.moveTo(0, gy + 0.5);
+            ctx.lineTo(w, gy + 0.5);
+            ctx.stroke();
+          }
+          ctx.restore();
+        };
+
+        ctx.arc = function (x, y, r, startAngle, endAngle, anticlockwise) {
+          if (!document.body.classList.contains('retro-mode') || r >= 50) {
+            return origArc(x, y, r, startAngle, endAngle, anticlockwise);
+          }
+          const px = Math.round(x - r);
+          const py = Math.round(y - r);
+          const size = Math.max(4, Math.round(r * 2));
+          ctx.rect(px, py, size, size);
+        };
+      }
+
+      const savedStyle = localStorage.getItem('tascoBtnStyle');
+      const initialStyle = savedStyle || document.body.dataset.btnStyle || 'iron-brass';
       if (sel) {
-        sel.value = initial;
-        sel.addEventListener('change', e => {
-          document.body.dataset.btnStyle = e.target.value;
-          localStorage.setItem('tascoBtnStyle', e.target.value);
+        sel.value = initialStyle;
+        sel.addEventListener('change', e => applyStyle(e.target.value));
+      }
+      applyStyle(initialStyle);
+
+      const savedRetro = localStorage.getItem('tascoRetroMode') === '1';
+      if (retroBtn) {
+        retroBtn.addEventListener('click', () => {
+          applyRetro(!document.body.classList.contains('retro-mode'));
         });
+      }
+      applyRetro(savedRetro);
+      patchCanvasForRetro();
+
+      if (logEl && typeof MutationObserver !== 'undefined') {
+        const obs = new MutationObserver(() => rollRandomArt());
+        obs.observe(logEl, { childList: true, characterData: true, subtree: true });
       }
     })();
   </script>
