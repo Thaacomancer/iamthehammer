@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>I Am The Hammer — Crónicas do Zé Bolas</title>
+  <style>
+    :root { --accent: #d4af37; --bg-tint: #1b1612; }
+    body { margin: 0; background: var(--bg-tint); color: #f0e6d2; font-family: 'Georgia', 'Palatino Linotype', serif; display: flex; flex-direction: column; align-items: center; user-select: none; transition: background 0.4s; }
+    #top { width: 100%; padding: 8px 25px; background: #14100c; display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; border-bottom: 2px solid var(--accent); }
+    #hud { display: flex; gap: 22px; align-items: center; background: #231c15; padding: 6px 26px; border-radius: 6px; border: 2px solid var(--accent); box-shadow: inset 0 0 12px rgba(0,0,0,0.8); }
+    .res-box { text-align: center; }
+    .res-lbl { font-size: 10px; color: #c8b89a; letter-spacing: 1px; display: block; font-weight: bold; }
+    .res-val { font-size: 22px; font-weight: bold; }
+    #log { width: 100%; padding: 7px; background: #2a1f18; border-bottom: 1px solid #5c4938; text-align: center; font-size: 13px; color: #f5c242; font-style: italic; }
+    canvas { background: radial-gradient(circle, #382e22 0%, #1f1912 100%); border-bottom: 3px solid var(--accent); cursor: crosshair; }
+    .bar { display: flex; gap: 6px; padding: 8px 10px; flex-wrap: wrap; justify-content: center; width: 100%; box-sizing: border-box; }
+    #roster { background: #18130e; border-bottom: 1px solid #4a3b2c; }
+    button { background: #2b2219; border: 1px solid #6e5842; color: #f0e6d2; padding: 7px 9px; border-radius: 4px; cursor: pointer; width: 148px; text-align: left; font-family: inherit; }
+    button:hover:not(:disabled) { border-color: var(--accent); background: #3b2f23; }
+    button:disabled { opacity: 0.35; cursor: not-allowed; }
+    .sel { border: 2px solid var(--accent) !important; background: #423322 !important; box-shadow: 0 0 8px var(--accent); }
+    .edict-btn { width: 185px; }
+    #tbtn { background: var(--accent); color: #120e0a; font-weight: bold; text-align: center; font-size: 14px; border: 1px solid #fff3; width: 195px; }
+    .g { color: #58d68d; font-size: 10px; display: block; }
+    .r { color: #ec7063; font-size: 10px; display: block; }
+    .y { color: #f5c242; font-size: 10px; display: block; }
+    .overlay { position: fixed; inset: 0; background: rgba(12, 9, 6, 0.95); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; }
+    .card { background: #231b14; border: 3px double var(--accent); border-radius: 8px; padding: 25px 35px; max-width: 560px; width: 90%; text-align: center; }
+    .pbtn { width: 250px; height: 110px; font-size: 16px; font-weight: bold; text-align: center; border-radius: 6px; margin: 12px; }
+    .stat-grid { display: flex; justify-content: space-around; margin: 18px 0; text-align: left; background: #17120d; padding: 15px; border-radius: 6px; border: 1px solid #4a3b2c; }
+    #tip { position: fixed; pointer-events: none; background: rgba(24, 18, 13, 0.96); border: 1px solid var(--accent); border-radius: 5px; padding: 8px 12px; font-size: 12px; display: none; z-index: 20; min-width: 170px; }
+  </style>
+</head>
+<body>
+
+  <div id="tip"></div>
+
+  <div id="modal" class="overlay">
+    <h1 style="color: #d4af37; margin: 0; letter-spacing: 2px;">⚔️ I AM THE HAMMER ⚔️</h1>
+    <p style="color: #c8b89a;">Aniquila o exército rival para vencer. Escolhe a tua facção:</p>
+    <div>
+      <button class="pbtn" style="border: 2px solid #c0392b; background: #331411;" onclick="pick('r')">
+        LEGIÃO DO GRANDE ZÉ BOLAS<span class="r">Zona Esquerda (Carmesim)</span>
+      </button>
+      <button class="pbtn" style="border: 2px solid #2980b9; background: #112233;" onclick="pick('b')">
+        OS MALVADOS DO CAFÉ DA VERA<span style="color: #5dade2; font-size: 11px; display: block;">Zona Direita (Azul Real)</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="report-modal" class="overlay" style="display: none;">
+    <div class="card">
+      <h2 id="rep-title" style="color: #d4af37; margin-top: 0;">CRÓNICA DO TURNO 1</h2>
+      <div class="stat-grid">
+        <div>
+          <b style="color: #e74c3c; font-size: 14px;">LEGIÃO DO ZÉ BOLAS</b><br><br>
+          Dano Causado: <b id="rep-rdmg">0</b><br>
+          Baixas Feitas: <b id="rep-rkills">0</b><br>
+          Sobreviventes: <b id="rep-rsurv">0</b>
+        </div>
+        <div style="border-left: 1px solid #4a3b2c; padding-left: 20px;">
+          <b style="color: #3498db; font-size: 14px;">MALVADOS DO CAFÉ DA VERA</b><br><br>
+          Dano Causado: <b id="rep-bdmg">0</b><br>
+          Baixas Feitas: <b id="rep-bkills">0</b><br>
+          Sobreviventes: <b id="rep-bsurv">0</b>
+        </div>
+      </div>
+      <p id="rep-note" style="color: #f5c242; font-size: 13px;"></p>
+      <button id="rep-btn" style="background: var(--accent); color: #120e0a; font-weight: bold; text-align: center; width: 230px; font-size: 14px;" onclick="closeReport()">PRÓXIMO TURNO</button>
+    </div>
+  </div>
+  <div id="top">
+    <span style="color: var(--accent); font-weight: bold; font-size: 15px;">TURNO <b id="tn">1</b> | <span id="ph" style="color: #58d68d;">MOBILIZAR</span></span>
+    <div id="hud">
+      <div class="res-box">
+        <span class="res-lbl">ALMAS (ÉDITOS)</span>
+        <span id="s" class="res-val" style="color: #f5c242;">30</span>
+      </div>
+      <div style="width: 1px; height: 32px; background: #5c4938;"></div>
+      <div class="res-box">
+        <span class="res-lbl">PROVISÕES (TROPAS)</span>
+        <span id="dp" class="res-val" style="color: #58d68d;">10</span>
+      </div>
+      <div style="width: 1px; height: 32px; background: #5c4938;"></div>
+      <div class="res-box">
+        <span class="res-lbl">RELÍQUIA</span>
+        <span id="rform" class="res-val" style="font-size: 17px; color: #f5c242;">HAMMER</span>
+      </div>
+      <div style="width: 1px; height: 32px; background: #5c4938;"></div>
+      <div class="res-box">
+        <span class="res-lbl">VIVOS</span>
+        <span class="res-val" style="font-size: 19px;"><b id="rc" style="color: #e74c3c;">0</b> : <b id="bc" style="color: #3498db;">0</b></span>
+      </div>
+    </div>
+    <span id="faction-badge" style="font-size: 12px; font-weight: bold; color: var(--accent);">Passa o rato nas tropas</span>
+  </div>
+
+  <div id="log">Os comandantes preparam as hostes...</div>
+
+  <div id="roster" class="bar">
+    <button id="u-soldier" class="sel" onclick="selUnit('soldier')">
+      <b>Caralhudo (1 Prov)</b>
+      <span class="g">Infantaria Equilibrada</span>
+      <span class="y">Relíquia: -35% Dano Sof.</span>
+    </button>
+    <button id="u-flanker" onclick="selUnit('flanker')">
+      <b>Colhaozudo (2 Prov)</b>
+      <span class="g">Ataca Retaguarda</span>
+      <span class="y">Relíquia: Crítico 2.2x</span>
+    </button>
+    <button id="u-archer" onclick="selUnit('archer')">
+      <b>Pintelhudo (2 Prov)</b>
+      <span class="g">Rajada à Distância</span>
+      <span class="y">Relíquia: Flecha Tripla</span>
+    </button>
+    <button id="u-cannon" onclick="selUnit('cannon')">
+      <b>Canhão (2 Prov)</b>
+      <span class="g">Lento, Dano Massivo</span>
+      <span class="y">Relíquia: Explosão Área</span>
+    </button>
+    <button id="u-healer" onclick="selUnit('healer')">
+      <b>Ganzudo (3 Prov)</b>
+      <span class="g">Cura Aliados Feridos</span>
+      <span class="y">Relíquia: Pulso de Cura</span>
+    </button>
+    <button id="u-buffer" onclick="selUnit('buffer')">
+      <b>Rabudo (3 Prov)</b>
+      <span class="g">Aura +30% Dano/Vel</span>
+      <span class="y">Relíquia: Mega Aura +60%</span>
+    </button>
+    <button id="u-berserker" style="width: 185px;" onclick="selUnit('berserker')">
+      <b id="mythic-name">O Mítico Zé Bolas (8)</b>
+      <span id="mythic-cd" class="g">Mítico (1 / 10 Turnos)</span>
+      <span class="y">Relíquia: 8% Roubo Vida</span>
+    </button>
+  </div>
+
+  <canvas id="c" width="1100" height="430"></canvas>
+
+  <div id="ui" class="bar">
+    <button id="b1" class="edict-btn" onclick="edict(side, 1, 15)">
+      <b>Armadura Titânica (15)</b>
+      <span class="g">+35% Vida Aliada</span>
+      <span class="r">- Rival +2 Prov/Turno</span>
+    </button>
+    <button id="b2" class="edict-btn" onclick="edict(side, 2, 15)">
+      <b>Fúria Fanática (15)</b>
+      <span class="g">+25% Vel & Dano Aliado</span>
+      <span class="r">- Rival +30% Vida</span>
+    </button>
+    <button id="b3" class="edict-btn" onclick="edict(side, 3, 20)">
+      <b>Recrutamento (20)</b>
+      <span class="g">+3 Provisões/Turno</span>
+      <span class="r">- Rival +30% Dano</span>
+    </button>
+    <button id="b4" class="edict-btn" onclick="edict(side, 4, 25)">
+      <b>Ira Divina (25)</b>
+      <span class="g">+ Dano da Relíquia</span>
+      <span class="r">- Relíquia Queima 2x</span>
+    </button>
+    <button id="tbtn" onclick="startTurn()">INICIAR BATALHA</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
