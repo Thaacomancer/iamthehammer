@@ -1,3 +1,98 @@
+  <div id="top">
+    <span style="color: var(--accent); font-weight: bold; font-size: 15px;">TURNO <b id="tn">1</b> | <span id="ph" style="color: #58d68d;">MOBILIZAR</span></span>
+    <div id="hud">
+      <div class="res-box">
+        <span class="res-lbl">ALMAS (ÉDITOS)</span>
+        <span id="s" class="res-val" style="color: #f5c242;">30</span>
+      </div>
+      <div style="width: 1px; height: 32px; background: #5c4938;"></div>
+      <div class="res-box">
+        <span class="res-lbl">PROVISÕES (TROPAS)</span>
+        <span id="dp" class="res-val" style="color: #58d68d;">10</span>
+      </div>
+      <div style="width: 1px; height: 32px; background: #5c4938;"></div>
+      <div class="res-box">
+        <span class="res-lbl">RELÍQUIA</span>
+        <span id="rform" class="res-val" style="font-size: 17px; color: #f5c242;">HAMMER</span>
+      </div>
+      <div style="width: 1px; height: 32px; background: #5c4938;"></div>
+      <div class="res-box">
+        <span class="res-lbl">VIVOS</span>
+        <span class="res-val" style="font-size: 19px;"><b id="rc" style="color: #e74c3c;">0</b> : <b id="bc" style="color: #3498db;">0</b></span>
+      </div>
+    </div>
+    <span id="faction-badge" style="font-size: 12px; font-weight: bold; color: var(--accent);">Passa o rato nas tropas</span>
+  </div>
+
+  <div id="log">Os comandantes preparam as hostes...</div>
+
+  <div id="roster" class="bar">
+    <button type="button" id="u-soldier" class="sel" onclick="selUnit('soldier')">
+      <b>Caralhudo (1 Prov)</b>
+      <span class="g">Infantaria Equilibrada</span>
+      <span class="y">Relíquia: -35% Dano Sof.</span>
+    </button>
+    <button type="button" id="u-flanker" onclick="selUnit('flanker')">
+      <b>Colhaozudo (2 Prov)</b>
+      <span class="g">Ataca Retaguarda</span>
+      <span class="y">Relíquia: Crítico 2.2x</span>
+    </button>
+    <button type="button" id="u-archer" onclick="selUnit('archer')">
+      <b>Pintelhudo (2 Prov)</b>
+      <span class="g">Rajada à Distância</span>
+      <span class="y">Relíquia: Flecha Tripla</span>
+    </button>
+    <button type="button" id="u-cannon" onclick="selUnit('cannon')">
+      <b>Canhão (2 Prov)</b>
+      <span class="g">Lento, Dano Massivo</span>
+      <span class="y">Relíquia: Explosão Área</span>
+    </button>
+    <button type="button" id="u-healer" onclick="selUnit('healer')">
+      <b>Ganzudo (3 Prov)</b>
+      <span class="g">Cura Aliados Feridos</span>
+      <span class="y">Relíquia: Pulso de Cura</span>
+    </button>
+    <button type="button" id="u-buffer" onclick="selUnit('buffer')">
+      <b>Rabudo (3 Prov)</b>
+      <span class="g">Aura +30% Dano/Vel</span>
+      <span class="y">Relíquia: Mega Aura +60%</span>
+    </button>
+    <button type="button" id="u-berserker" style="width: 185px;" onclick="selUnit('berserker')">
+      <b id="mythic-name">O Mítico Zé Bolas (8)</b>
+      <span id="mythic-cd" class="g">Mítico (1 / 10 Turnos)</span>
+      <span class="y">Relíquia: 8% Roubo Vida</span>
+    </button>
+  </div>
+
+  <canvas id="c" width="1100" height="430"></canvas>
+
+  <div id="ui" class="bar">
+    <button type="button" id="b1" class="edict-btn" onclick="edict(side, 1, 15)">
+      <b>Armadura Titânica (15)</b>
+      <span class="g">+35% Vida Aliada</span>
+      <span class="r">- Rival +2 Prov/Turno</span>
+    </button>
+    <button type="button" id="b2" class="edict-btn" onclick="edict(side, 2, 15)">
+      <b>Fúria Fanática (15)</b>
+      <span class="g">+25% Vel & Dano Aliado</span>
+      <span class="r">- Rival +30% Vida</span>
+    </button>
+    <button type="button" id="b3" class="edict-btn" onclick="edict(side, 3, 20)">
+      <b>Recrutamento (20)</b>
+      <span class="g">+3 Provisões/Turno</span>
+      <span class="r">- Rival +30% Dano</span>
+    </button>
+    <button type="button" id="b4" class="edict-btn" onclick="edict(side, 4, 25)">
+      <b>Ira Divina (25)</b>
+      <span class="g">+ Dano da Relíquia</span>
+      <span class="r">- Relíquia Queima 2x</span>
+    </button>
+    <button type="button" id="tbtn" onclick="startTurn()">INICIAR BATALHA</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
 const c = document.getElementById('c');
 const ctx = c.getContext('2d');
 const $ = id => document.getElementById(id);
@@ -55,7 +150,7 @@ function pick(s) {
   document.documentElement.style.setProperty('--bg-tint', s === 'r' ? '#1e1210' : '#101822');
   $('faction-badge').innerText = 'Facção: ' + NAMES[s];
   $('mythic-name').innerText = MYTHIC_NAMES[s] + ' (8)';
-  $('modal').style.display = 'none';
+  if ($('modal')) $('modal').remove();
   let foe = s === 'r' ? 'b' : 'r';
   npcTurn(foe);
   spawnSmartNpcArmy(foe);
@@ -248,6 +343,14 @@ function startTurn() {
   phase = 'battle'; timer = 660;
 }
 
+function getTurnWinner() {
+  if (turnStats.rKills > turnStats.bKills) return 'r';
+  if (turnStats.bKills > turnStats.rKills) return 'b';
+  if (turnStats.rDmg > turnStats.bDmg) return 'r';
+  if (turnStats.bDmg > turnStats.rDmg) return 'b';
+  return null;
+}
+
 function endTurn() {
   phase = 'report';
   let rc = soldiers.filter(s => s.team === 'r').length, bc = soldiers.filter(s => s.team === 'b').length;
@@ -260,22 +363,45 @@ function endTurn() {
     $('rep-title').innerText = won ? "VITÓRIA GLORIOSA! INIMIGO ANIQUILADO!" : (rc === 0 && bc === 0 ? "ANIQUILAÇÃO MÚTUA!" : "DERROTA! O TEU EXÉRCITO CAIU!");
     $('rep-title').style.color = won ? "#58d68d" : "#ec7063";
     $('rep-note').innerText = "A relíquia eterna reclama mais um capítulo de sangue e tinto.";
-    $('rep-btn').innerText = "JOGAR NOVAMENTE";
+    $('rep-btn').innerText = "JOGAR NOVAMENTE (MESMA EQUIPA)";
   } else {
-    let loser = turnStats.rKills < turnStats.bKills ? 'r' : (turnStats.bKills < turnStats.rKills ? 'b' : null);
-    let bonusMsg = loser ? (" " + NAMES[loser] + " perdeu o turno e recebe +1 Provisão extra!") : " Empate no turno!";
-    $('rep-title').innerText = "CRÓNICA DO TURNO " + turn;
-    $('rep-title').style.color = "#d4af37";
-    $('rep-note').innerText = "Sobreviventes mantidos! +15 Almas para ambos." + bonusMsg;
+    let winner = getTurnWinner();
+    let loser = winner === 'r' ? 'b' : (winner === 'b' ? 'r' : null);
+    if (winner) {
+      $('rep-title').innerText = "TURNO " + turn + " — VENCEDOR: " + NAMES[winner].toUpperCase() + "!";
+      $('rep-title').style.color = winner === 'r' ? "#e74c3c" : "#3498db";
+      $('rep-note').innerText = "Sobreviventes mantidos! +15 Almas para ambos. " + NAMES[loser] + " perdeu o turno e recebe +1 Provisão extra!";
+    } else {
+      $('rep-title').innerText = "TURNO " + turn + " — EMPATE SANGRENTO!";
+      $('rep-title').style.color = "#d4af37";
+      $('rep-note').innerText = "Sobreviventes mantidos! +15 Almas para ambos.";
+    }
     $('rep-btn').innerText = "AVANÇAR PARA TURNO " + (turn + 1);
   }
   $('report-modal').style.display = 'flex';
 }
 
 function closeReport() {
-  if (gameOver) { location.reload(); return; }
+  if (gameOver) {
+    let savedSide = side;
+    soldiers = []; projectiles = []; items = []; parts = [];
+    turn = 1; souls = 30; npcSouls = 30; supply = 10; maxSup = 10; npcSup = 10;
+    drunkTimer = { r: 0, b: 0 }; mythicLastTurn = { r: -99, b: -99 };
+    m.r = { hpMul: 1, dmgMul: 1, spdMul: 1, wrath: false, burn: 0.0032 };
+    m.b = { hpMul: 1, dmgMul: 1, spdMul: 1, wrath: false, burn: 0.0032 };
+    h = { x: 550, y: 215, owner: null, t: 0, cd: 0, form: 'HAMMER' };
+    gameOver = false;
+    $('report-modal').style.display = 'none';
+    phase = 'plan';
+    let foe = savedSide === 'r' ? 'b' : 'r';
+    npcTurn(foe);
+    spawnSmartNpcArmy(foe);
+    return;
+  }
+
   $('report-modal').style.display = 'none';
-  let loser = turnStats.rKills < turnStats.bKills ? 'r' : (turnStats.bKills < turnStats.rKills ? 'b' : null);
+  let winner = getTurnWinner();
+  let loser = winner === 'r' ? 'b' : (winner === 'b' ? 'r' : null);
   phase = 'plan'; turn++; souls += 15; npcSouls += 15;
   supply = maxSup + (loser === side ? 1 : 0);
   let foe = side === 'r' ? 'b' : 'r';
