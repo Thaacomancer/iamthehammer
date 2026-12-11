@@ -94,4 +94,57 @@
         <button id="u-soldier" type="button" class="sel">Caralhudo (1)<span class="btn-desc">Linha da frente equilibrada</span></button>
         <button id="u-flanker" type="button">Colhaozudo (2)<span class="btn-desc">Rápido, flanqueia retaguarda</span></button>
         <button id="u-archer" type="button">Pintelhudo (2)<span class="btn-desc">Ataque à distância</span></button>
-        <button id="u-cannon" type="button">Canhão (2)<span class="btn-desc">Artelharia pesada e lenta
+        <button id="u-cannon" type="button">Canhão (2)<span class="btn-desc">Artelharia pesada e lenta</span></button>
+        <button id="u-healer" type="button">Ganzudo (3)<span class="btn-desc">Cura aliados feridos</span></button>
+        <button id="u-buffer" type="button">Rabudo (3)<span class="btn-desc">Aumenta dano e vel. próximos</span></button>
+        <button id="u-berserker" type="button"><span id="mythic-name">Unidade Mítica (8)</span><span class="btn-desc">Colosso com golpe em área</span></button>
+      </div>
+    </div>
+    <div>
+      <div class="panel-title">Editos de Sangue (Almas)</div>
+      <div class="btn-row">
+        <button id="b1" type="button">Armadura Titânica (15)<span class="btn-desc">+35% Vida · Rival +2 Prov/turno</span></button>
+        <button id="b2" type="button">Fúria Fanática (15)<span class="btn-desc">+25% Vel/Dano · Rival +30% Vida</span></button>
+        <button id="b3" type="button">Recrutamento (20)<span class="btn-desc">+3 Prov · Rival +30% Dano</span></button>
+        <button id="b4" type="button">Ira Divina (25)<span class="btn-desc">Relíquia +Dano · Queima 2x rápido</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="log">Escolhe a condição de vitória e a tua fação.</div>
+  <div id="tip"></div>
+
+  <div id="modal" class="overlay">
+    <div class="card">
+      <h2>Configurar Campanha</h2>
+      <div class="field">
+        <label for="win-mode-start">Condição de Vitória</label>
+        <select id="win-mode-start">
+          <option value="annihilation">Aniquilação — Elimina todo o exército rival</option>
+          <option value="relic_control">Domínio da Relíquia — Acumula 180 pts com a Relíquia</option>
+          <option value="turn_limit">Duelo de 5 Turnos — Maior pontuação total ao fim de 5 turnos</option>
+          <option value="mythic_hunt">Caça à Mítica — Abate a Unidade Mítica inimiga (ou aniquila)</option>
+        </select>
+      </div>
+      <div class="choice-row">
+        <button id="pick-r" type="button" style="border-color:#e74c3c;">🔴 Legião do Grande Zé Bolas</button>
+        <button id="pick-b" type="button" style="border-color:#3498db;">🔵 Os Malvados do Café da Vera</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="report-modal" class="overlay">
+    <div class="card">
+      <h3 id="rep-title">Relatório do Turno</h3>
+      <p id="rep-note" style="color:var(--muted);font-size:13px;"></p>
+      <div class="stats-grid">
+        <div class="stat-box"><b style="color:#e74c3c;">Legião do Grande Zé Bolas</b><br>Dano: <span id="rep-rdmg">0</span><br>Abates: <span id="rep-rkills">0</span><br>Sobreviventes: <span id="rep-rsurv">0</span></div>
+        <div class="stat-box"><b style="color:#3498db;">Os Malvados do Café da Vera</b><br>Dano: <span id="rep-bdmg">0</span><br>Abates: <span id="rep-bkills">0</span><br>Sobreviventes: <span id="rep-bsurv">0</span></div>
+      </div>
+      <button id="rep-btn" type="button">AVANÇAR</button>
+    </div>
+  </div>
+
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
