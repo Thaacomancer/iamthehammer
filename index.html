@@ -24,23 +24,182 @@
       padding: 10px 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
     }
     .hud-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 13.5px; }
-    .stat-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .stat-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .stat b { color: var(--gold); }
     .g { color: #58d68d; font-weight: bold; }
     .r { color: #ec7063; font-weight: bold; }
+
+    /* Base comum dos botões */
     button, select {
-      background: linear-gradient(180deg, #2b221a, #191410); color: var(--text);
-      border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 7px;
-      padding: 7px 11px; font-family: inherit; font-size: 12.5px; cursor: pointer;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 12.5px;
+      border-radius: 7px;
+      padding: 7px 11px;
+      cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
-    button:hover:not(:disabled), select:hover:not(:disabled) { border-color: var(--accent); }
+    button:active:not(:disabled) { transform: translateY(1px); }
     button:disabled, select:disabled { opacity: 0.42; cursor: not-allowed; }
-    button.sel {
+
+    /* 1. Clássico Original */
+    body[data-btn-style="classic"] button,
+    body[data-btn-style="classic"] select {
+      background: linear-gradient(180deg, #2b221a, #191410);
+      color: var(--text);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: none;
+    }
+    body[data-btn-style="classic"] button:hover:not(:disabled),
+    body[data-btn-style="classic"] select:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+    body[data-btn-style="classic"] button.sel {
       border-color: var(--gold);
       box-shadow: 0 0 0 1px var(--gold), inset 0 0 12px rgba(212, 175, 55, 0.22);
       background: linear-gradient(180deg, #3c2e1e, #221911);
     }
-    #tbtn { background: linear-gradient(180deg, var(--accent), #7c241b); border-color: rgba(255,255,255,0.25); font-weight: bold; padding: 8px 15px; }
+
+    /* 2. Ferro Forjado & Latão */
+    body[data-btn-style="iron-brass"] button,
+    body[data-btn-style="iron-brass"] select {
+      background: linear-gradient(180deg, #362a1e 0%, #1f1711 55%, #140f0b 100%);
+      color: #f4e8cf;
+      border: 1px solid #9a7930;
+      box-shadow: inset 0 1px 0 rgba(255, 226, 155, 0.2), 0 2px 5px rgba(0, 0, 0, 0.55);
+    }
+    body[data-btn-style="iron-brass"] button:hover:not(:disabled),
+    body[data-btn-style="iron-brass"] select:hover:not(:disabled) {
+      border-color: #e6be5a;
+      box-shadow: inset 0 1px 0 rgba(255, 236, 180, 0.3), 0 0 8px rgba(212, 175, 55, 0.22);
+    }
+    body[data-btn-style="iron-brass"] button.sel {
+      border-color: #f5c242;
+      background: linear-gradient(180deg, #4b3923 0%, #271c12 100%);
+      box-shadow: 0 0 0 1px #f5c242, inset 0 0 12px rgba(245, 194, 66, 0.24);
+    }
+
+    /* 3. Pergaminho da Taverna */
+    body[data-btn-style="parchment"] button,
+    body[data-btn-style="parchment"] select {
+      background: linear-gradient(180deg, #473726 0%, #332619 100%);
+      color: #f7ebd2;
+      border: 1px solid #b89448;
+      box-shadow: inset 0 1px 0 rgba(255, 241, 204, 0.18), 0 2px 4px rgba(0, 0, 0, 0.45);
+    }
+    body[data-btn-style="parchment"] button:hover:not(:disabled),
+    body[data-btn-style="parchment"] select:hover:not(:disabled) {
+      border-color: #f2cf7e;
+      background: linear-gradient(180deg, #56432e 0%, #3b2c1d 100%);
+    }
+    body[data-btn-style="parchment"] button.sel {
+      border-color: #ffd97d;
+      background: linear-gradient(180deg, #695033 0%, #42301e 100%);
+      box-shadow: 0 0 0 1px #ffd97d, inset 0 0 10px rgba(255, 217, 125, 0.2);
+    }
+
+    /* 4. Sangue & Brasas */
+    body[data-btn-style="blood-embers"] button,
+    body[data-btn-style="blood-embers"] select {
+      background: linear-gradient(180deg, #3a1815 0%, #1f0d0c 100%);
+      color: #f8e2dc;
+      border: 1px solid #a93226;
+      box-shadow: inset 0 1px 0 rgba(255, 138, 101, 0.18), 0 2px 5px rgba(0, 0, 0, 0.6);
+    }
+    body[data-btn-style="blood-embers"] button:hover:not(:disabled),
+    body[data-btn-style="blood-embers"] select:hover:not(:disabled) {
+      border-color: #ff7043;
+      box-shadow: inset 0 1px 0 rgba(255, 171, 145, 0.28), 0 0 8px rgba(231, 76, 60, 0.28);
+    }
+    body[data-btn-style="blood-embers"] button.sel {
+      border-color: #ffab40;
+      background: linear-gradient(180deg, #592118 0%, #2c110e 100%);
+      box-shadow: 0 0 0 1px #ffab40, inset 0 0 12px rgba(255, 112, 67, 0.25);
+    }
+
+    /* 5. Vinho e Vómito */
+    body[data-btn-style="wine-vomit"] button,
+    body[data-btn-style="wine-vomit"] select {
+      background: linear-gradient(180deg, #4b152b 0%, #2c1810 65%, #3d4716 100%);
+      color: #f3ead8;
+      border: 1px solid #96a832;
+      box-shadow: inset 0 1px 0 rgba(198, 224, 78, 0.22), 0 2px 5px rgba(0, 0, 0, 0.6);
+    }
+    body[data-btn-style="wine-vomit"] button:hover:not(:disabled),
+    body[data-btn-style="wine-vomit"] select:hover:not(:disabled) {
+      border-color: #c5dc44;
+      box-shadow: inset 0 1px 0 rgba(216, 238, 92, 0.35), 0 0 9px rgba(150, 168, 50, 0.28);
+    }
+    body[data-btn-style="wine-vomit"] button.sel {
+      border-color: #d9ee57;
+      background: linear-gradient(180deg, #641b39 0%, #4c591b 100%);
+      box-shadow: 0 0 0 1px #d9ee57, inset 0 0 12px rgba(197, 220, 68, 0.28);
+    }
+
+    /* 6. Xixi e Cóco */
+    body[data-btn-style="piss-poop"] button,
+    body[data-btn-style="piss-poop"] select {
+      background: linear-gradient(180deg, #6b5b14 0%, #3b2612 100%);
+      color: #f7efc8;
+      border: 1px solid #8c6227;
+      box-shadow: inset 0 1px 0 rgba(247, 223, 88, 0.24), 0 2px 5px rgba(0, 0, 0, 0.6);
+    }
+    body[data-btn-style="piss-poop"] button:hover:not(:disabled),
+    body[data-btn-style="piss-poop"] select:hover:not(:disabled) {
+      border-color: #e6c835;
+      box-shadow: inset 0 1px 0 rgba(255, 238, 120, 0.35), 0 0 8px rgba(230, 200, 53, 0.25);
+    }
+    body[data-btn-style="piss-poop"] button.sel {
+      border-color: #f7dc47;
+      background: linear-gradient(180deg, #877218 0%, #4d3116 100%);
+      box-shadow: 0 0 0 1px #f7dc47, inset 0 0 12px rgba(247, 220, 71, 0.25);
+    }
+
+    /* 7. Cerveja e Cigarros */
+    body[data-btn-style="beer-cigs"] button,
+    body[data-btn-style="beer-cigs"] select {
+      background: linear-gradient(180deg, #6e4514 0%, #382c25 65%, #2d3033 100%);
+      color: #f4ece1;
+      border: 1px solid #9ea4a8;
+      box-shadow: inset 0 1px 0 rgba(248, 196, 86, 0.28), 0 2px 5px rgba(0, 0, 0, 0.58);
+    }
+    body[data-btn-style="beer-cigs"] button:hover:not(:disabled),
+    body[data-btn-style="beer-cigs"] select:hover:not(:disabled) {
+      border-color: #f5b942;
+      box-shadow: inset 0 1px 0 rgba(255, 220, 130, 0.38), 0 0 8px rgba(245, 185, 66, 0.25);
+    }
+    body[data-btn-style="beer-cigs"] button.sel {
+      border-color: #ffd166;
+      background: linear-gradient(180deg, #8a5618 0%, #3d4247 100%);
+      box-shadow: 0 0 0 1px #ffd166, inset 0 0 12px rgba(245, 185, 66, 0.28);
+    }
+
+    /* 8. Ganzas e Speed */
+    body[data-btn-style="weed-speed"] button,
+    body[data-btn-style="weed-speed"] select {
+      background: linear-gradient(180deg, #1f4d28 0%, #17261b 65%, #2b3338 100%);
+      color: #eef7f0;
+      border: 1px solid #66bb6a;
+      box-shadow: inset 0 1px 0 rgba(235, 250, 245, 0.26), 0 2px 5px rgba(0, 0, 0, 0.6);
+    }
+    body[data-btn-style="weed-speed"] button:hover:not(:disabled),
+    body[data-btn-style="weed-speed"] select:hover:not(:disabled) {
+      border-color: #e0f7fa;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 0 9px rgba(102, 187, 106, 0.32);
+    }
+    body[data-btn-style="weed-speed"] button.sel {
+      border-color: #ffffff;
+      background: linear-gradient(180deg, #2b6b37 0%, #3a474f 100%);
+      box-shadow: 0 0 0 1px #ffffff, inset 0 0 12px rgba(129, 199, 132, 0.3);
+    }
+
+    #tbtn {
+      background: linear-gradient(180deg, var(--accent), #7c241b) !important;
+      border-color: rgba(255, 255, 255, 0.28) !important;
+      color: #fff !important;
+      font-weight: bold;
+      padding: 8px 15px;
+    }
+
     .board-wrap { position: relative; width: 100%; max-width: 1100px; border-radius: 12px; overflow: hidden; border: 2px solid var(--border); background: #14100d; }
     canvas { display: block; width: 100%; height: auto; }
     .hud-bottom { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
@@ -62,7 +221,7 @@
     .stat-box { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 10px; }
   </style>
 </head>
-<body>
+<body data-btn-style="classic">
   <div class="hud-top">
     <div class="stat-group">
       <div class="stat">Turno: <b id="tn">1</b></div>
@@ -79,6 +238,16 @@
         <option value="relic_control">Vitória: Domínio Relíquia (180)</option>
         <option value="turn_limit">Vitória: 5 Turnos</option>
         <option value="mythic_hunt">Vitória: Caça à Mítica</option>
+      </select>
+      <select id="btn-style-select" title="Estilo dos botões">
+        <option value="classic">Estilo: Clássico Original</option>
+        <option value="iron-brass">Estilo: Ferro Forjado &amp; Latão</option>
+        <option value="parchment">Estilo: Pergaminho da Taverna</option>
+        <option value="blood-embers">Estilo: Sangue &amp; Brasas</option>
+        <option value="wine-vomit">Estilo: Vinho e Vómito</option>
+        <option value="piss-poop">Estilo: Xixi e Cóco</option>
+        <option value="beer-cigs">Estilo: Cerveja e Cigarros</option>
+        <option value="weed-speed">Estilo: Ganzas e Speed</option>
       </select>
       <button id="mute-btn" type="button">🔊 Som: ON</button>
       <button id="tbtn" type="button">⚔️ INICIAR BATALHA</button>
@@ -145,6 +314,21 @@
     </div>
   </div>
 
+  <script>
+    (() => {
+      const sel = document.getElementById('btn-style-select');
+      const saved = localStorage.getItem('tascoBtnStyle');
+      const initial = saved || document.body.dataset.btnStyle || 'classic';
+      document.body.dataset.btnStyle = initial;
+      if (sel) {
+        sel.value = initial;
+        sel.addEventListener('change', e => {
+          document.body.dataset.btnStyle = e.target.value;
+          localStorage.setItem('tascoBtnStyle', e.target.value);
+        });
+      }
+    })();
+  </script>
   <script type="module" src="./game.js"></script>
 </body>
 </html>
