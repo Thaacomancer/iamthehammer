@@ -409,4 +409,168 @@ window.addEventListener('DOMContentLoaded', () => {
       const w = VictoryMod.turnWinner(), l = w === 'r' ? 'b' : (w === 'b' ? 'r' : null);
       turn++; souls += 15; npcSouls += 15; supply = maxSup + (l === side ? 1 : 0);
       if (!h.owner) { h.x = MX; h.y = MY; h.cd = 0; }
-      const foe = side ===
+      const foe = side === 'r' ? 'b' : 'r', saved = npcSup;
+      if (l === foe) npcSup += 1;
+      phase = 'plan'; npcTurn(foe); spawnNpc(foe); npcSup = saved; syncHud(); return;
+    }
+    phase = 'plan'; const foe = side === 'r' ? 'b' : 'r'; npcTurn(foe); spawnNpc(foe); syncHud();
+  }
+
+  function syncHud() {
+    const rc = soldiers.filter(s => s.team === 'r').length, bc = soldiers.filter(s => s.team === 'b').length;
+    setText('tn', turn);
+    setText('ph', phase === 'plan' ? 'MOBILIZAR' : (phase === 'battle' ? `BATALHA (${Math.ceil(timer / 60)}s)` : 'CRÓNICA'));
+    setText('s', souls); setText('dp', supply); setText('rc', rc); setText('bc', bc);
+    setText('rform', h.form); setText('rhold', `${relicHold.r}/${relicHold.b}`);
+    const ready = canMythic(side), wait = 10 - (turn - mythicLastTurn[side]), cdEl = $('mythic-cd');
+    if (cdEl) {
+      cdEl.innerText = ready ? 'Pronto! (1 / 10 Turnos)' : `Recarrega em ${wait} turno(s)`;
+      cdEl.className = ready ? 'g' : 'r';
+    }
+    const lk = phase !== 'plan';
+    if ($('win-mode-hud')) $('win-mode-hud').disabled = lk;
+    if ($('b1')) $('b1').disabled = lk || souls < 15;
+    if ($('b2')) $('b2').disabled = lk || souls < 15;
+    if ($('b3')) $('b3').disabled = lk || souls < 20;
+    if ($('b4')) $('b4').disabled = lk || souls < 25;
+    if ($('tbtn')) $('tbtn').disabled = lk;
+    Object.keys(CLASSES).forEach(u => {
+      const btn = $('u-' + u);
+      if (btn) btn.disabled = lk || supply < CLASSES[u].cost || (u === 'berserker' && !ready);
+    });
+  }
+
+  function drawRelic() {
+    ctx.fillStyle = '#8e5a2b'; ctx.strokeStyle = '#f5c242'; ctx.lineWidth = 2;
+    const s = h.form;
+    if (s === 'HAMMER') { ctx.fillRect(-2, -5, 4, 22); ctx.fillStyle = '#f5c242'; ctx.fillRect(-10, -12, 20, 10); }
+    else if (s === 'BOW') { ctx.beginPath(); ctx.arc(-4, 0, 14, -1.3, 1.3); ctx.stroke(); ctx.strokeStyle = '#fff'; ctx.beginPath(); ctx.moveTo(-1, -13); ctx.lineTo(-1, 13); ctx.stroke(); }
+    else if (s === 'SPEAR') { ctx.fillRect(-1.5, -14, 3, 30); ctx.fillStyle = '#f5c242'; ctx.beginPath(); ctx.moveTo(0, -22); ctx.lineTo(5, -12); ctx.lineTo(-5, -12); ctx.fill(); }
+    else if (s === 'SWORD') { ctx.fillStyle = '#f5c242'; ctx.fillRect(-3, -16, 6, 22); ctx.fillRect(-9, 5, 18, 3); ctx.fillStyle = '#8e5a2b'; ctx.fillRect(-2, 8, 4, 8); }
+    else if (s === 'STAFF') { ctx.fillRect(-2, -12, 4, 28); ctx.fillStyle = '#58d68d'; ctx.beginPath(); ctx.arc(0, -14, 6, 0, Math.PI * 2); ctx.fill(); }
+    else if (s === 'DAGGER') { ctx.fillStyle = '#f5c242'; ctx.beginPath(); ctx.moveTo(0, -14); ctx.lineTo(4, 2); ctx.lineTo(-4, 2); ctx.fill(); ctx.fillStyle = '#8e5a2b'; ctx.fillRect(-2, 2, 4, 7); }
+    else if (s === 'CROSSBOW') { ctx.fillRect(-2, -10, 4, 22); ctx.beginPath(); ctx.arc(0, -4, 12, Math.PI, 0); ctx.stroke(); }
+    else if (s === 'LEG') { ctx.fillStyle = '#e0ac69'; ctx.fillRect(-4, -12, 8, 18); ctx.fillRect(-4, 4, 14, 6); }
+    else { ctx.fillStyle = '#ff69b4'; ctx.beginPath(); ctx.moveTo(-9, -6); ctx.lineTo(-2, -6); ctx.lineTo(-5.5, 0); ctx.moveTo(2, -6); ctx.lineTo(9, -6); ctx.lineTo(5.5, 0); ctx.moveTo(-6, 4); ctx.lineTo(6, 4); ctx.lineTo(0, 12); ctx.fill(); }
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = 'rgba(212, 175, 55, 0.14)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(MX, 10); ctx.lineTo(MX, H - 10); ctx.arc(MX, MY, 65, 0, Math.PI * 2); ctx.stroke();
+    if (phase === 'plan') {
+      const zx = side === 'r' ? 10 : W - 375;
+      ctx.fillStyle = side === 'r' ? 'rgba(231, 76, 60, 0.15)' : 'rgba(52, 152, 219, 0.15)'; ctx.fillRect(zx, 10, 365, H - 20);
+      ctx.strokeStyle = side === 'r' ? '#e74c3c' : '#3498db'; ctx.strokeRect(zx, 10, 365, H - 20);
+      ctx.fillStyle = '#f0e6d2'; ctx.font = 'bold 12px Georgia'; ctx.fillText('CLICA AQUI PARA MOBILIZAR: ' + unitName(side, selType).toUpperCase(), zx + 35, 28);
+    }
+    items.forEach(it => {
+      if (it.life < 90 && Math.floor(it.life / 8) % 2 === 0) return;
+      ctx.fillStyle = it.col; ctx.beginPath(); ctx.arc(it.x, it.y, it.kind === 'tinto' ? 8 : 6, 0, Math.PI * 2); ctx.fill();
+      ctx.font = 'bold 10px Georgia'; ctx.textAlign = 'center'; ctx.fillText(it.lbl, it.x, it.y - 11); ctx.textAlign = 'left';
+    });
+    soldiers.forEach(s => {
+      if (s.type === 'buffer') { ctx.beginPath(); ctx.arc(s.x, s.y, s.has ? 170 : 105, 0, Math.PI * 2); ctx.fillStyle = 'rgba(212, 175, 55, 0.07)'; ctx.fill(); }
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fillStyle = s.team === 'r' ? '#c0392b' : '#2980b9'; ctx.fill();
+      if (s.stun > 0) { ctx.strokeStyle = '#76d7ea'; ctx.lineWidth = 2.5; ctx.stroke(); }
+      else if (s.has) { ctx.strokeStyle = '#f5c242'; ctx.lineWidth = 3; ctx.stroke(); }
+      else if (drunkTimer[s.team] > 0) { ctx.strokeStyle = '#9b59b6'; ctx.lineWidth = 2; ctx.stroke(); }
+      else if (s.buffed) { ctx.strokeStyle = '#f0e6d2'; ctx.lineWidth = 1.5; ctx.stroke(); }
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 10px Georgia'; ctx.textAlign = 'center'; ctx.fillText(s.tag, s.x, s.y + 3.5); ctx.textAlign = 'left';
+      ctx.fillStyle = '#000'; ctx.fillRect(s.x - 11, s.y - s.r - 8, 22, 4);
+      ctx.fillStyle = '#58d68d'; ctx.fillRect(s.x - 11, s.y - s.r - 8, 22 * Math.max(0, s.hp / s.max), 4);
+    });
+    projectiles.forEach(p => { ctx.fillStyle = p.heal ? '#58d68d' : (p.splash ? '#f5c242' : '#fff'); ctx.beginPath(); ctx.arc(p.x, p.y, p.splash ? 5 : 3, 0, Math.PI * 2); ctx.fill(); });
+    h.t += 0.08; ctx.save(); ctx.translate(h.x, h.y); ctx.globalAlpha = h.cd > 0 ? 0.45 : 1;
+    ctx.beginPath(); ctx.arc(0, 0, 18 + Math.sin(h.t) * 4, 0, Math.PI * 2); ctx.fillStyle = h.cd > 0 ? 'rgba(255,255,255,0.2)' : 'rgba(212,175,55,0.25)'; ctx.fill();
+    drawRelic(); ctx.restore();
+    for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.x += p.vx; p.y += p.vy; p.l--; ctx.fillStyle = p.col; ctx.fillRect(p.x, p.y, 3, 3); if (p.l <= 0) parts.splice(i, 1); }
+    for (let i = texts.length - 1; i >= 0; i--) {
+      const ft = texts[i]; ft.y += ft.vy; ft.life--;
+      ctx.save(); ctx.globalAlpha = Math.max(0, ft.life / ft.max); ctx.font = 'bold 11px Georgia'; ctx.textAlign = 'center'; ctx.fillStyle = ft.col; ctx.fillText(ft.txt, ft.x, ft.y); ctx.restore();
+      if (ft.life <= 0) texts.splice(i, 1);
+    }
+  }
+
+  /* === EVENTOS === */
+  if ($('pick-r')) $('pick-r').addEventListener('click', () => pick('r'));
+  if ($('pick-b')) $('pick-b').addEventListener('click', () => pick('b'));
+  if ($('mute-btn')) $('mute-btn').addEventListener('click', () => AudioMod.toggle());
+  if ($('tbtn')) $('tbtn').addEventListener('click', startTurn);
+  if ($('rep-btn')) $('rep-btn').addEventListener('click', closeReport);
+  if ($('win-mode-hud')) $('win-mode-hud').addEventListener('change', e => setWinMode(e.target.value));
+  if ($('win-mode-start')) $('win-mode-start').addEventListener('change', e => setWinMode(e.target.value));
+
+  Object.keys(CLASSES).forEach(u => {
+    const btn = $('u-' + u);
+    if (btn) btn.addEventListener('click', () => selUnit(u));
+  });
+  [[1, 15], [2, 15], [3, 20], [4, 25]].forEach(([id, cost]) => {
+    const btn = $('b' + id);
+    if (btn) btn.addEventListener('click', () => edict(side, id, cost));
+  });
+
+  const canvasPt = e => {
+    const r = c.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H };
+  };
+  c.addEventListener('click', e => {
+    if (phase !== 'plan') return;
+    const cost = CLASSES[selType].cost;
+    if (supply < cost || (selType === 'berserker' && !canMythic(side))) return;
+    const { x, y } = canvasPt(e);
+    const okX = side === 'r' ? (x >= 10 && x <= 375) : (x >= W - 375 && x <= W - 10);
+    if (okX && y >= 10 && y <= H - 10) {
+      soldiers.push(makeUnit(side, selType, x, y)); supply -= cost; playSfx('deploy');
+      if (selType === 'berserker') { mythicLastTurn[side] = turn; selUnit('soldier'); }
+      spark(x, y, side === 'r' ? '#e74c3c' : '#3498db', 12); syncHud();
+    }
+  });
+  c.addEventListener('contextmenu', e => {
+    e.preventDefault();
+    if (phase !== 'plan') return;
+    const { x, y } = canvasPt(e);
+    const idx = soldiers.findIndex(s => s.team === side && Math.hypot(s.x - x, s.y - y) <= s.r + 6);
+    if (idx !== -1) {
+      const u = soldiers[idx];
+      if (u.type === 'berserker' && mythicLastTurn[side] === turn) mythicLastTurn[side] = -99;
+      supply = Math.min(maxSup, supply + CLASSES[u.type].cost);
+      spark(u.x, u.y, '#f5c242', 10); soldiers.splice(idx, 1); playSfx('deploy'); syncHud();
+    }
+  });
+  c.addEventListener('mousemove', e => {
+    const { x: mx, y: my } = canvasPt(e), tip = $('tip');
+    if (!tip) return;
+    const u = soldiers.find(s => Math.hypot(s.x - mx, s.y - my) <= s.r + 6);
+    if (!u) return (tip.style.display = 'none');
+    tip.style.display = 'block'; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+    const col = u.team === 'r' ? '#e74c3c' : '#3498db';
+    tip.innerHTML = `<b style="color:${col}">${NAMES[u.team]}</b><br>Tropa: <b>${unitName(u.team, u.type).toUpperCase()}</b>`
+      + (u.has ? `<br><b style="color:#f5c242">Empunha: ${h.form}</b>` : '')
+      + (drunkTimer[u.team] > 0 ? `<br><b style="color:#bb8fce">🍷 EMBRIAGADO (+40%)</b>` : '')
+      + `<br>Vida: ${Math.ceil(u.hp)} / ${Math.round(u.max)} | Dano: ${Math.round(u.dmg)}<br>Vel: ${u.spd.toFixed(1)} | Arm: ${Math.round(u.arm * 100)}%`
+      + (u.loot.length ? `<br><span style="color:#f5c242">Itens: ${u.loot.join(', ')}</span>` : '');
+  });
+  c.addEventListener('mouseleave', () => { if ($('tip')) $('tip').style.display = 'none'; });
+
+  let lastT = performance.now(), acc = 0;
+  function loop(now = performance.now()) {
+    acc += Math.min(100, Math.max(0, now - lastT)); lastT = now;
+    let stepped = false;
+    while (acc >= FIXED_DT) {
+      if (phase === 'battle') {
+        const rc = soldiers.filter(s => s.team === 'r').length, bc = soldiers.filter(s => s.team === 'b').length;
+        updateBattle(rc, bc); updateProjectiles(); stepped = true;
+        const end = VictoryMod.checkEndCondition(rc, bc);
+        if (timer <= 0 || (winMode !== 'turn_limit' && end.over && (winMode === 'relic_control' || winMode === 'mythic_hunt'))) { endTurn(); break; }
+      }
+      acc -= FIXED_DT;
+    }
+    render();
+    if (stepped) syncHud();
+    requestAnimationFrame(loop);
+  }
+
+  syncHud();
+  requestAnimationFrame(loop);
+});
