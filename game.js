@@ -9,6 +9,21 @@ window.addEventListener('DOMContentLoaded', () => {
   const NAMES = { r: 'Legião do Grande Zé Bolas', b: 'Os Malvados do Café da Vera' };
   const MYTHIC_NAMES = { r: 'O Mítico Zé Bolas', b: 'A Quenga Velha, Vera' };
   const UNIT_LABELS = { soldier: 'Caralhudo', flanker: 'Colhaozudo', archer: 'Pintelhudo', cannon: 'Canhão', healer: 'Ganzudo', buffer: 'Rabudo', berserker: 'Unidade Mítica' };
+  const UNIT_DESC = {
+    soldier: 'Linha da frente equilibrada',
+    flanker: 'Rápido, flanqueia retaguarda',
+    archer: 'Ataque à distância',
+    cannon: 'Artelharia pesada e lenta',
+    healer: 'Cura aliados feridos',
+    buffer: 'Aumenta dano e vel. próximos',
+    berserker: 'Colosso com golpe em área'
+  };
+  const EDICT_INFO = {
+    1: { name: 'Armadura Titânica', desc: '+35% Vida · Rival +2 Prov/turno', log: 'ARMADURA TITÂNICA (+35% Vida | Rival +2 Prov/turno)' },
+    2: { name: 'Fúria Fanática', desc: '+25% Vel/Dano · Rival +30% Vida', log: 'FÚRIA FANÁTICA (+25% Vel/Dano | Rival +30% Vida)' },
+    3: { name: 'Recrutamento', desc: '+3 Prov · Rival +30% Dano', log: 'RECRUTAMENTO (+3 Prov | Rival +30% Dano)' },
+    4: { name: 'Ira Divina', desc: 'Relíquia +Dano · Queima 2x rápido', log: 'IRA DIVINA (Relíquia +Dano | Queima 2x mais rápido)' }
+  };
   const FORMS = ['HAMMER', 'BOW', 'SPEAR', 'SWORD', 'STAFF', 'DAGGER', 'CROSSBOW', 'LEG', 'BIKINI'];
   const CLASSES = {
     soldier:   { cost: 1, hp: 850,  dmg: 12, spd: 1.6, rng: 20,  cd: 30, r: 10, tag: 'C' },
@@ -105,6 +120,7 @@ window.addEventListener('DOMContentLoaded', () => {
   function selUnit(type) {
     selType = type;
     Object.keys(CLASSES).forEach(u => { const btn = $('u-' + u); if (btn) btn.className = u === type ? 'sel' : ''; });
+    setText('log', `${unitName(side, type)} (${CLASSES[type].cost}): ${UNIT_DESC[type]}.`);
   }
 
   function makeUnit(team, type, x, y) {
@@ -142,18 +158,19 @@ window.addEventListener('DOMContentLoaded', () => {
     if (id === 2) { a.spdMul = Math.min(2.2, +(a.spdMul + 0.25).toFixed(2)); a.dmgMul = Math.min(3, +(a.dmgMul + 0.25).toFixed(2)); b.hpMul = Math.min(3, +(b.hpMul + 0.30).toFixed(2)); }
     if (id === 3) { if (who === side) { maxSup += 3; supply += 3; } else npcSup += 3; b.dmgMul = Math.min(3, +(b.dmgMul + 0.30).toFixed(2)); }
     if (id === 4) { a.wrath = true; a.burn = Math.min(0.02, +(a.burn * 2).toFixed(5)); }
+    if (who === side && EDICT_INFO[id]) setText('log', `Édito ativado: ${EDICT_INFO[id].log}`);
     syncHud();
   }
 
   function npcTurn(foe) {
     if (npcSouls < 15) return setText('log', `${NAMES[foe]} poupa Almas (${npcSouls}).`);
     const pRanged = soldiers.filter(s => s.team === side && ['archer', 'cannon'].includes(s.type)).length;
-    let ch = 1, txt = 'ARMADURA TITÂNICA (+35% Vida | +2 Prov rival)';
-    if (npcSouls >= 25 && !m[foe].wrath && turn >= 2) { ch = 4; txt = 'IRA DIVINA (Relíquia +Dano | Queima 2x)'; }
-    else if (pRanged >= 2 || m[side].hpMul > m[foe].dmgMul) { ch = 2; txt = 'FÚRIA FANÁTICA (+25% Vel/Dano | +30% Vida rival)'; }
-    else if (npcSouls >= 20 && npcSup <= maxSup) { ch = 3; txt = 'RECRUTAMENTO (+3 Prov | +30% Dano rival)'; }
+    let ch = 1;
+    if (npcSouls >= 25 && !m[foe].wrath && turn >= 2) ch = 4;
+    else if (pRanged >= 2 || m[side].hpMul > m[foe].dmgMul) ch = 2;
+    else if (npcSouls >= 20 && npcSup <= maxSup) ch = 3;
     edict(foe, ch, { 1: 15, 2: 15, 3: 20, 4: 25 }[ch]);
-    setText('log', `${NAMES[foe].toUpperCase()} ESCOLHEU: ${txt}`);
+    setText('log', `${NAMES[foe].toUpperCase()} ESCOLHEU: ${EDICT_INFO[ch].log}`);
   }
 
   function pick(s) {
@@ -546,6 +563,7 @@ window.addEventListener('DOMContentLoaded', () => {
     tip.style.display = 'block'; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
     const col = u.team === 'r' ? '#e74c3c' : '#3498db';
     tip.innerHTML = `<b style="color:${col}">${NAMES[u.team]}</b><br>Tropa: <b>${unitName(u.team, u.type).toUpperCase()}</b>`
+      + `<br><span style="color:#b7aa92">${UNIT_DESC[u.type] || ''}</span>`
       + (u.has ? `<br><b style="color:#f5c242">Empunha: ${h.form}</b>` : '')
       + (drunkTimer[u.team] > 0 ? `<br><b style="color:#bb8fce">🍷 EMBRIAGADO (+40%)</b>` : '')
       + `<br>Vida: ${Math.ceil(u.hp)} / ${Math.round(u.max)} | Dano: ${Math.round(u.dmg)}<br>Vel: ${u.spd.toFixed(1)} | Arm: ${Math.round(u.arm * 100)}%`
