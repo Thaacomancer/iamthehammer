@@ -1,103 +1,58 @@
-  <div id="top">
-    <span style="color: var(--accent); font-weight: bold; font-size: 15px;">TURNO <b id="tn">1</b> | <span id="ph" style="color: #58d68d;">MOBILIZAR</span></span>
-    <div id="hud">
-      <div class="res-box">
-        <span class="res-lbl">ALMAS (ÉDITOS)</span>
-        <span id="s" class="res-val" style="color: #f5c242;">30</span>
-      </div>
-      <div style="width: 1px; height: 32px; background: #5c4938;"></div>
-      <div class="res-box">
-        <span class="res-lbl">PROVISÕES (TROPAS)</span>
-        <span id="dp" class="res-val" style="color: #58d68d;">10</span>
-      </div>
-      <div style="width: 1px; height: 32px; background: #5c4938;"></div>
-      <div class="res-box">
-        <span class="res-lbl">RELÍQUIA</span>
-        <span id="rform" class="res-val" style="font-size: 17px; color: #f5c242;">HAMMER</span>
-      </div>
-      <div style="width: 1px; height: 32px; background: #5c4938;"></div>
-      <div class="res-box">
-        <span class="res-lbl">VIVOS</span>
-        <span class="res-val" style="font-size: 19px;"><b id="rc" style="color: #e74c3c;">0</b> : <b id="bc" style="color: #3498db;">0</b></span>
-      </div>
-    </div>
-    <span id="faction-badge" style="font-size: 12px; font-weight: bold; color: var(--accent);">Passa o rato nas tropas</span>
-  </div>
-
-  <div id="log">Os comandantes preparam as hostes...</div>
-
-  <div id="roster" class="bar">
-    <button type="button" id="u-soldier" class="sel" onclick="selUnit('soldier')">
-      <b>Caralhudo (1 Prov)</b>
-      <span class="g">Infantaria Equilibrada</span>
-      <span class="y">Relíquia: -35% Dano Sof.</span>
-    </button>
-    <button type="button" id="u-flanker" onclick="selUnit('flanker')">
-      <b>Colhaozudo (2 Prov)</b>
-      <span class="g">Ataca Retaguarda</span>
-      <span class="y">Relíquia: Crítico 2.2x</span>
-    </button>
-    <button type="button" id="u-archer" onclick="selUnit('archer')">
-      <b>Pintelhudo (2 Prov)</b>
-      <span class="g">Rajada à Distância</span>
-      <span class="y">Relíquia: Flecha Tripla</span>
-    </button>
-    <button type="button" id="u-cannon" onclick="selUnit('cannon')">
-      <b>Canhão (2 Prov)</b>
-      <span class="g">Lento, Dano Massivo</span>
-      <span class="y">Relíquia: Explosão Área</span>
-    </button>
-    <button type="button" id="u-healer" onclick="selUnit('healer')">
-      <b>Ganzudo (3 Prov)</b>
-      <span class="g">Cura Aliados Feridos</span>
-      <span class="y">Relíquia: Pulso de Cura</span>
-    </button>
-    <button type="button" id="u-buffer" onclick="selUnit('buffer')">
-      <b>Rabudo (3 Prov)</b>
-      <span class="g">Aura +30% Dano/Vel</span>
-      <span class="y">Relíquia: Mega Aura +60%</span>
-    </button>
-    <button type="button" id="u-berserker" style="width: 185px;" onclick="selUnit('berserker')">
-      <b id="mythic-name">O Mítico Zé Bolas (8)</b>
-      <span id="mythic-cd" class="g">Mítico (1 / 10 Turnos)</span>
-      <span class="y">Relíquia: 8% Roubo Vida</span>
-    </button>
-  </div>
-
-  <canvas id="c" width="1100" height="430"></canvas>
-
-  <div id="ui" class="bar">
-    <button type="button" id="b1" class="edict-btn" onclick="edict(side, 1, 15)">
-      <b>Armadura Titânica (15)</b>
-      <span class="g">+35% Vida Aliada</span>
-      <span class="r">- Rival +2 Prov/Turno</span>
-    </button>
-    <button type="button" id="b2" class="edict-btn" onclick="edict(side, 2, 15)">
-      <b>Fúria Fanática (15)</b>
-      <span class="g">+25% Vel & Dano Aliado</span>
-      <span class="r">- Rival +30% Vida</span>
-    </button>
-    <button type="button" id="b3" class="edict-btn" onclick="edict(side, 3, 20)">
-      <b>Recrutamento (20)</b>
-      <span class="g">+3 Provisões/Turno</span>
-      <span class="r">- Rival +30% Dano</span>
-    </button>
-    <button type="button" id="b4" class="edict-btn" onclick="edict(side, 4, 25)">
-      <b>Ira Divina (25)</b>
-      <span class="g">+ Dano da Relíquia</span>
-      <span class="r">- Relíquia Queima 2x</span>
-    </button>
-    <button type="button" id="tbtn" onclick="startTurn()">INICIAR BATALHA</button>
-  </div>
-
-  <script src="game.js"></script>
-</body>
-</html>
 const c = document.getElementById('c');
 const ctx = c.getContext('2d');
 const $ = id => document.getElementById(id);
 
-let side = 'r', phase = 'plan', turn = 1, timer = 0, gameOver = false;
+// Sintetizador de Som Medieval (Web Audio API)
+let audioCtx = null, soundOn = true, lastSfx = 0;
+function toggleSound() {
+  soundOn = !soundOn;
+  $('mute-btn').innerText = soundOn ? '🔊 Som: ON' : '🔇 Som: OFF';
+}
+function playSfx(type) {
+  if (!soundOn) return;
+  let nowMs = performance.now();
+  if ((type === 'sword' || type === 'bow') && nowMs - lastSfx < 65) return;
+  lastSfx = nowMs;
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+
+  const t = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain); gain.connect(audioCtx.destination);
+
+  if (type === 'sword') {
+    osc.type = 'triangle'; osc.frequency.setValueAtTime(520, t); osc.frequency.exponentialRampToValueAtTime(140, t + 0.09);
+    gain.gain.setValueAtTime(0.08, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+    osc.start(t); osc.stop(t + 0.09);
+  } else if (type === 'bow') {
+    osc.type = 'sine'; osc.frequency.setValueAtTime(750, t); osc.frequency.exponentialRampToValueAtTime(280, t + 0.08);
+    gain.gain.setValueAtTime(0.06, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+    osc.start(t); osc.stop(t + 0.08);
+  } else if (type === 'cannon') {
+    osc.type = 'sawtooth'; osc.frequency.setValueAtTime(110, t); osc.frequency.exponentialRampToValueAtTime(28, t + 0.35);
+    gain.gain.setValueAtTime(0.18, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+    osc.start(t); osc.stop(t + 0.35);
+  } else if (type === 'horn') {
+    osc.type = 'sawtooth'; osc.frequency.setValueAtTime(146, t); osc.frequency.linearRampToValueAtTime(220, t + 0.4);
+    gain.gain.setValueAtTime(0.14, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+    osc.start(t); osc.stop(t + 0.55);
+  } else if (type === 'relic') {
+    osc.type = 'triangle'; osc.frequency.setValueAtTime(440, t); osc.frequency.setValueAtTime(660, t + 0.12);
+    gain.gain.setValueAtTime(0.15, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+    osc.start(t); osc.stop(t + 0.4);
+  } else if (type === 'tinto') {
+    osc.type = 'sine'; osc.frequency.setValueAtTime(300, t); osc.frequency.exponentialRampToValueAtTime(880, t + 0.25);
+    gain.gain.setValueAtTime(0.18, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+    osc.start(t); osc.stop(t + 0.35);
+  } else if (type === 'deploy') {
+    osc.type = 'sine'; osc.frequency.setValueAtTime(320, t); osc.frequency.exponentialRampToValueAtTime(480, t + 0.07);
+    gain.gain.setValueAtTime(0.08, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+    osc.start(t); osc.stop(t + 0.07);
+  }
+}
+
+let side = 'r', phase = 'pick', turn = 1, timer = 0, gameOver = false;
 let souls = 30, npcSouls = 30, supply = 10, maxSup = 10, npcSup = 10;
 let selType = 'soldier';
 let soldiers = [], projectiles = [], items = [], parts = [];
@@ -108,15 +63,9 @@ let mythicLastTurn = { r: -99, b: -99 };
 const NAMES = { r: 'Legião do Grande Zé Bolas', b: 'Os Malvados do Café da Vera' };
 const MYTHIC_NAMES = { r: 'O Mítico Zé Bolas', b: 'A Quenga Velha, Vera' };
 const UNIT_LABELS = {
-  soldier: 'Caralhudo',
-  flanker: 'Colhaozudo',
-  archer: 'Pintelhudo',
-  cannon: 'Canhão',
-  healer: 'Ganzudo',
-  buffer: 'Rabudo',
-  berserker: 'Unidade Mítica'
+  soldier: 'Caralhudo', flanker: 'Colhaozudo', archer: 'Pintelhudo',
+  cannon: 'Canhão', healer: 'Ganzudo', buffer: 'Rabudo', berserker: 'Unidade Mítica'
 };
-
 const FORMS = ['HAMMER', 'BOW', 'SPEAR', 'SWORD', 'STAFF', 'DAGGER', 'CROSSBOW', 'LEG', 'BIKINI'];
 
 const CLASSES = {
@@ -136,26 +85,21 @@ let m = {
 
 let h = { x: 550, y: 215, owner: null, t: 0, cd: 0, form: 'HAMMER' };
 
-function canSummonMythic(team) {
-  return (turn - mythicLastTurn[team]) >= 10;
-}
-
-function getDisplayName(team, type) {
-  return type === 'berserker' ? MYTHIC_NAMES[team] : UNIT_LABELS[type];
-}
+function canSummonMythic(team) { return (turn - mythicLastTurn[team]) >= 10; }
+function getDisplayName(team, type) { return type === 'berserker' ? MYTHIC_NAMES[team] : UNIT_LABELS[type]; }
 
 function pick(s) {
   side = s;
+  phase = 'plan';
+  playSfx('horn');
   document.documentElement.style.setProperty('--accent', s === 'r' ? '#e74c3c' : '#3498db');
   document.documentElement.style.setProperty('--bg-tint', s === 'r' ? '#1e1210' : '#101822');
-  $('faction-badge').innerText = 'Facção: ' + NAMES[s];
   $('mythic-name').innerText = MYTHIC_NAMES[s] + ' (8)';
   if ($('modal')) $('modal').remove();
   let foe = s === 'r' ? 'b' : 'r';
   npcTurn(foe);
   spawnSmartNpcArmy(foe);
 }
-
 c.addEventListener('click', e => {
   if (phase !== 'plan') return;
   let cost = CLASSES[selType].cost;
@@ -168,6 +112,7 @@ c.addEventListener('click', e => {
   if (inZone && y >= 10 && y <= 420) {
     soldiers.push(makeUnit(side, selType, x, y));
     supply -= cost;
+    playSfx('deploy');
     if (selType === 'berserker') {
       mythicLastTurn[side] = turn;
       selUnit('soldier');
@@ -216,6 +161,7 @@ function makeUnit(team, type, x, y) {
     arm: 0, flankLane: y < 215 ? 35 : 395, buffed: false, loot: [], stun: 0
   };
 }
+
 const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
 function spawnSmartNpcArmy(foe) {
@@ -236,8 +182,7 @@ function spawnSmartNpcArmy(foe) {
   };
 
   if (budget >= 8 && canSummonMythic(foe) && Math.random() < 0.75) {
-    place('berserker');
-    mythicLastTurn[foe] = turn;
+    place('berserker'); mythicLastTurn[foe] = turn;
   }
   if (budget >= 3 && Math.random() < 0.55) place('healer');
   if (budget >= 3 && Math.random() < 0.45) place('buffer');
@@ -268,29 +213,17 @@ function dropLoot(x, y) {
   if (Math.random() > 0.42) return;
   let roll = Math.random();
   let item = { x, y, life: 650 };
-  if (roll < 0.08) {
-    item.kind = 'tinto'; item.col = '#8e44ad'; item.lbl = '🍷 COPO DE TINTO';
-  } else if (roll < 0.35) {
-    let val = randInt(4, 12);
-    item.kind = 'soul'; item.val = val; item.col = '#fff'; item.lbl = '+' + val + ' Almas';
-  } else if (roll < 0.60) {
-    let val = randInt(35, 95);
-    item.kind = 'heal'; item.val = val; item.col = '#58d68d'; item.lbl = '+' + val + ' Vida';
-  } else if (roll < 0.80) {
-    let val = randInt(4, 14);
-    item.kind = 'dmg'; item.val = val; item.col = '#5dade2'; item.lbl = '+' + val + ' Dano';
-  } else if (roll < 0.93) {
-    let val = +(0.3 + Math.random() * 0.6).toFixed(1);
-    item.kind = 'spd'; item.val = val; item.col = '#5dade2'; item.lbl = '+' + val + ' Vel';
-  } else {
-    let hpVal = randInt(70, 160), armVal = randInt(15, 35);
-    item.kind = 'aegis'; item.hpVal = hpVal; item.armVal = armVal / 100; item.col = '#f5c242';
-    item.lbl = 'Égide +' + hpVal + 'HP/' + armVal + '%Arm';
-  }
+  if (roll < 0.08) { item.kind = 'tinto'; item.col = '#8e44ad'; item.lbl = '🍷 COPO DE TINTO'; }
+  else if (roll < 0.35) { let val = randInt(4, 12); item.kind = 'soul'; item.val = val; item.col = '#fff'; item.lbl = '+' + val + ' Almas'; }
+  else if (roll < 0.60) { let val = randInt(35, 95); item.kind = 'heal'; item.val = val; item.col = '#58d68d'; item.lbl = '+' + val + ' Vida'; }
+  else if (roll < 0.80) { let val = randInt(4, 14); item.kind = 'dmg'; item.val = val; item.col = '#5dade2'; item.lbl = '+' + val + ' Dano'; }
+  else if (roll < 0.93) { let val = +(0.3 + Math.random() * 0.6).toFixed(1); item.kind = 'spd'; item.val = val; item.col = '#5dade2'; item.lbl = '+' + val + ' Vel'; }
+  else { let hpVal = randInt(70, 160), armVal = randInt(15, 35); item.kind = 'aegis'; item.hpVal = hpVal; item.armVal = armVal / 100; item.col = '#f5c242'; item.lbl = 'Égide +' + hpVal + 'HP/' + armVal + '%Arm'; }
   items.push(item);
 }
 
 function triggerCopoDeTinto(team) {
+  playSfx('tinto');
   drunkTimer[team] = 480;
   $('log').innerText = "🍷 ESCÂNDALO NA TABERNA! " + NAMES[team].toUpperCase() + " BEBEU O COPO DE TINTO! HORDAS DE CARALHUDOS BÊBADOS INVADEM O CAMPO!";
   let currentCount = soldiers.filter(s => s.team === team).length;
@@ -317,6 +250,7 @@ function applyLoot(s, it) {
 }
 
 function equipRelic(s, st) {
+  playSfx('relic');
   s.has = true; h.owner = s; s.r += 5;
   s.max *= (h.form === 'HAMMER' ? 1.9 : 1.55); s.hp = s.max;
   s.dmg *= (st.wrath ? 1.85 : 1.45) * (h.form === 'CROSSBOW' ? 1.35 : 1);
@@ -328,7 +262,7 @@ function equipRelic(s, st) {
   spark(s.x, s.y, '#f5c242', 25);
 }
 function edict(who, id, cost) {
-  if (who === side) { if (phase !== 'plan' || souls < cost) return; souls -= cost; }
+  if (who === side) { if (phase !== 'plan' || souls < cost) return; souls -= cost; playSfx('deploy'); }
   else { if (npcSouls < cost) return; npcSouls -= cost; }
   let a = m[who], b = m[who === 'r' ? 'b' : 'r'];
   if (id === 1) { a.hpMul += 0.35; if (who === side) npcSup += 2; else { maxSup += 2; supply += 2; } }
@@ -339,6 +273,7 @@ function edict(who, id, cost) {
 
 function startTurn() {
   if (phase !== 'plan') return;
+  playSfx('horn');
   turnStats = { rDmg: 0, bDmg: 0, rKills: 0, bKills: 0 };
   phase = 'battle'; timer = 660;
 }
@@ -352,6 +287,7 @@ function getTurnWinner() {
 }
 
 function endTurn() {
+  if (phase !== 'battle') return; // Proteção contra execução dupla
   phase = 'report';
   let rc = soldiers.filter(s => s.team === 'r').length, bc = soldiers.filter(s => s.team === 'b').length;
   $('rep-rdmg').innerText = Math.round(turnStats.rDmg); $('rep-rkills').innerText = turnStats.rKills; $('rep-rsurv').innerText = rc;
@@ -383,7 +319,6 @@ function endTurn() {
 
 function closeReport() {
   if (gameOver) {
-    let savedSide = side;
     soldiers = []; projectiles = []; items = []; parts = [];
     turn = 1; souls = 30; npcSouls = 30; supply = 10; maxSup = 10; npcSup = 10;
     drunkTimer = { r: 0, b: 0 }; mythicLastTurn = { r: -99, b: -99 };
@@ -393,7 +328,7 @@ function closeReport() {
     gameOver = false;
     $('report-modal').style.display = 'none';
     phase = 'plan';
-    let foe = savedSide === 'r' ? 'b' : 'r';
+    let foe = side === 'r' ? 'b' : 'r';
     npcTurn(foe);
     spawnSmartNpcArmy(foe);
     return;
@@ -499,12 +434,15 @@ function updateBattle(rc, bc) {
         let curDmg = s.dmg * (s.buffed ? (h.owner && h.owner.type === 'buffer' ? 1.6 : 1.3) : 1);
 
         if (healingMode) {
+          playSfx('bow');
           projectiles.push({ team: s.team, owner: s, x: s.x, y: s.y, vx: ((targ.x-s.x)/Math.hypot(targ.x-s.x,targ.y-s.y))*7, vy: ((targ.y-s.y)/Math.hypot(targ.x-s.x,targ.y-s.y))*7, dmg: curDmg, heal: true, life: 60 });
         } else if (s.rng > 75) {
+          playSfx(s.type === 'cannon' ? 'cannon' : 'bow');
           let shots = (s.has && (s.type === 'archer' || h.form === 'BOW')) ? [-0.15, 0, 0.15] : new Array(1).fill(0);
           let ang0 = Math.atan2(targ.y - s.y, targ.x - s.x);
           for (let ang of shots) projectiles.push({ team: s.team, owner: s, x: s.x, y: s.y, vx: Math.cos(ang0+ang)*(s.type==='cannon'?4.8:7.5), vy: Math.sin(ang0+ang)*(s.type==='cannon'?4.8:7.5), dmg: curDmg, splash: (s.has && s.type==='cannon'), life: 75 });
         } else {
+          playSfx('sword');
           let hitDmg = (s.has && s.type === 'flanker') ? curDmg * 2.2 : curDmg;
           dealDamage(s, targ, hitDmg);
           if (s.type === 'berserker' || (s.has && (h.form === 'SPEAR' || h.form === 'HAMMER'))) {
@@ -539,6 +477,7 @@ function updateProjectiles() {
         else {
           dealDamage(p.owner, o, p.dmg);
           if (p.splash) {
+            playSfx('cannon');
             spark(p.x, p.y, '#f5c242', 18);
             for (let sp of soldiers) if (sp !== o && sp.team !== p.team && Math.hypot(sp.x - p.x, sp.y - p.y) < 85) dealDamage(p.owner, sp, p.dmg * 0.7);
           } else spark(p.x, p.y, '#fff', 4);
