@@ -30,13 +30,13 @@ const MYTHIC_NAMES = { r: 'O Mítico Zé Bolas', b: 'A Quenga Velha, Vera' };
 const UNIT_LABELS = { soldier: 'Caralhudo', flanker: 'Colhaozudo', archer: 'Pintelhudo', cannon: 'Canhão', healer: 'Ganzudo', buffer: 'Rabudo', berserker: 'Unidade Mítica' };
 const FORMS = ['HAMMER', 'BOW', 'SPEAR', 'SWORD', 'STAFF', 'DAGGER', 'CROSSBOW', 'LEG', 'BIKINI'];
 const CLASSES = {
-  soldier:   { cost: 1, hp: 85,  dmg: 12, spd: 1.6, rng: 20,  cd: 30, r: 10, tag: 'C' },
-  flanker:   { cost: 2, hp: 65,  dmg: 18, spd: 2.5, rng: 20,  cd: 24, r: 9,  tag: 'O' },
-  archer:    { cost: 2, hp: 50,  dmg: 13, spd: 1.9, rng: 210, cd: 40, r: 9,  tag: 'P' },
-  cannon:    { cost: 2, hp: 105, dmg: 52, spd: 0.45,rng: 270, cd: 95, r: 13, tag: 'K' },
-  healer:    { cost: 3, hp: 65,  dmg: 18, spd: 1.7, rng: 185, cd: 42, r: 10, tag: 'G' },
-  buffer:    { cost: 3, hp: 80,  dmg: 8,  spd: 1.6, rng: 20,  cd: 35, r: 11, tag: 'R' },
-  berserker: { cost: 8, hp: 420, dmg: 38, spd: 2.2, rng: 30,  cd: 25, r: 16, tag: '★' }
+  soldier:   { cost: 1, hp: 850,  dmg: 12, spd: 1.6, rng: 20,  cd: 30, r: 10, tag: 'C' },
+  flanker:   { cost: 2, hp: 650,  dmg: 18, spd: 2.5, rng: 20,  cd: 24, r: 9,  tag: 'O' },
+  archer:    { cost: 2, hp: 500,  dmg: 13, spd: 1.9, rng: 210, cd: 40, r: 9,  tag: 'P' },
+  cannon:    { cost: 2, hp: 1050, dmg: 52, spd: 0.45,rng: 270, cd: 95, r: 13, tag: 'K' },
+  healer:    { cost: 3, hp: 650,  dmg: 18, spd: 1.7, rng: 185, cd: 42, r: 10, tag: 'G' },
+  buffer:    { cost: 3, hp: 800,  dmg: 8,  spd: 1.6, rng: 20,  cd: 35, r: 11, tag: 'R' },
+  berserker: { cost: 8, hp: 4200, dmg: 38, spd: 2.2, rng: 30,  cd: 25, r: 16, tag: '★' }
 };
 let m = { r: { hpMul: 1, dmgMul: 1, spdMul: 1, wrath: false, burn: 0.0032 }, b: { hpMul: 1, dmgMul: 1, spdMul: 1, wrath: false, burn: 0.0032 } };
 let h = { x: 550, y: 215, owner: null, t: 0, cd: 0, form: 'HAMMER' };
