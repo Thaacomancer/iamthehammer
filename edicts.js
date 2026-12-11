@@ -5,7 +5,7 @@ function increase(stats, key, amount, cap = 3) {
 export const edicts = {
   1: {
     cost: 15,
-    description: 'ARMADURA TITÂNICA (Rival +35% Vida | Tu ganhas +2 Prov/turno)',
+    description: 'ARMADURA TITÂNICA (+35% Vida | Rival +2 Prov/turno)',
     preferred: () => true,
     apply({ own, foe, addSupply }) {
       increase(own, 'hpMul', 0.35);
@@ -14,7 +14,7 @@ export const edicts = {
   },
   2: {
     cost: 15,
-    description: 'FÚRIA FANÁTICA (Rival +25% Vel/Dano | Tu ganhas +30% Vida)',
+    description: 'FÚRIA FANÁTICA (+25% Vel/Dano | Rival +30% Vida)',
     preferred: ({ ranged, enemy, own }) => ranged >= 2 || enemy.hpMul > own.dmgMul,
     apply({ own, enemy }) {
       increase(own, 'spdMul', 0.25, 2.2);
@@ -24,7 +24,7 @@ export const edicts = {
   },
   3: {
     cost: 20,
-    description: 'RECRUTAMENTO (Rival +3 Prov/turno | Tu ganhas +30% Dano)',
+    description: 'RECRUTAMENTO (+3 Prov | Rival +30% Dano)',
     preferred: ({ npcSup, maxSup }) => npcSup <= maxSup,
     apply({ who, enemy, addSupply }) {
       addSupply(who, 3);
@@ -33,7 +33,7 @@ export const edicts = {
   },
   4: {
     cost: 25,
-    description: 'IRA DIVINA (Relíquia Rival +Dano | Queima 2x mais rápido)',
+    description: 'IRA DIVINA (Relíquia +Dano | Queima 2x mais rápido)',
     preferred: ({ own, turn }) => !own.wrath && turn >= 2,
     apply({ own }) {
       own.wrath = true;

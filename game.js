@@ -65,6 +65,7 @@ function setWinMode(mode) {
 
 function selUnit(type) {
   selType = type;
+  setText('log', `${getDisplayName(side, type)} (${CLASSES[type].cost}): ${CLASSES[type].description}.`);
   Object.keys(CLASSES).forEach(u => { const btn = $('u-' + u); if (btn) btn.className = u === type ? 'sel' : ''; });
 }
 
@@ -120,6 +121,7 @@ function edict(who, choice) {
   if (player) playSfx('deploy');
   const foe = who === 'r' ? 'b' : 'r';
   choice.apply({ who, foe, own: m[who], enemy: m[foe], addSupply });
+  if (player) setText('log', `Édito ativado: ${choice.description}`);
   syncHud();
 }
 
@@ -417,6 +419,7 @@ c.addEventListener('mousemove', e => {
   tip.style.display = 'block'; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
   const col = u.team === 'r' ? '#e74c3c' : '#3498db';
   tip.innerHTML = `<b style="color:${col}">${NAMES[u.team]}</b><br>Tropa: <b>${getDisplayName(u.team, u.type).toUpperCase()}</b>`
+    + `<br><span style="color:#b7aa92">${CLASSES[u.type].description}</span>`
     + (u.has ? `<br><b style="color:#f5c242">Empunha: ${h.form}</b>` : '')
     + (drunkTimer[u.team] > 0 ? `<br><b style="color:#bb8fce">🍷 EMBRIAGADO (+40%)</b>` : '')
     + `<br>Vida: ${Math.ceil(u.hp)} / ${Math.round(u.max)} | Dano: ${Math.round(u.dmg)}<br>Vel: ${u.spd.toFixed(1)} | Arm: ${Math.round(u.arm * 100)}%`

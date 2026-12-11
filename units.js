@@ -4,13 +4,13 @@ const UNIT_LABELS = { soldier: 'Caralhudo', flanker: 'Colhaozudo', archer: 'Pint
 const backline = new Set(['archer', 'cannon', 'healer']);
 export const isBackline = type => backline.has(type);
 export const CLASSES = {
-  soldier:   { cost: 1, hp: 850,  dmg: 12, spd: 1.6, rng: 20,  cd: 30, r: 10, tag: 'C' },
-  flanker:   { cost: 2, hp: 650,  dmg: 18, spd: 2.5, rng: 20,  cd: 24, r: 9,  tag: 'O' },
-  archer:    { cost: 2, hp: 500,  dmg: 13, spd: 1.9, rng: 210, cd: 40, r: 9,  tag: 'P' },
-  cannon:    { cost: 2, hp: 1050, dmg: 52, spd: 0.45,rng: 270, cd: 95, r: 13, tag: 'K' },
-  healer:    { cost: 3, hp: 650,  dmg: 18, spd: 1.7, rng: 185, cd: 42, r: 10, tag: 'G' },
-  buffer:    { cost: 3, hp: 800,  dmg: 8,  spd: 1.6, rng: 20,  cd: 35, r: 11, tag: 'R' },
-  berserker: { cost: 8, hp: 4200, dmg: 38, spd: 2.2, rng: 30,  cd: 25, r: 16, tag: '★' }
+  soldier:   { description: 'Linha da frente equilibrada', cost: 1, hp: 850,  dmg: 12, spd: 1.6, rng: 20,  cd: 30, r: 10, tag: 'C' },
+  flanker:   { description: 'Rápido, flanqueia retaguarda', cost: 2, hp: 650,  dmg: 18, spd: 2.5, rng: 20,  cd: 24, r: 9,  tag: 'O' },
+  archer:    { description: 'Ataque à distância', cost: 2, hp: 500,  dmg: 13, spd: 1.9, rng: 210, cd: 40, r: 9,  tag: 'P' },
+  cannon:    { description: 'Artelharia pesada e lenta', cost: 2, hp: 1050, dmg: 52, spd: 0.45,rng: 270, cd: 95, r: 13, tag: 'K' },
+  healer:    { description: 'Cura aliados feridos', cost: 3, hp: 650,  dmg: 18, spd: 1.7, rng: 185, cd: 42, r: 10, tag: 'G' },
+  buffer:    { description: 'Aumenta dano e vel. próximos', cost: 3, hp: 800,  dmg: 8,  spd: 1.6, rng: 20,  cd: 35, r: 11, tag: 'R' },
+  berserker: { description: 'Colosso com golpe em área', cost: 8, hp: 4200, dmg: 38, spd: 2.2, rng: 30,  cd: 25, r: 16, tag: '★' }
 };
 export const getDisplayName = (t, type) => type === 'berserker' ? MYTHIC_NAMES[t] : UNIT_LABELS[type];
 

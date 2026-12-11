@@ -43,10 +43,11 @@
     #tbtn { background: linear-gradient(180deg, var(--accent), #7c241b); border-color: rgba(255,255,255,0.25); font-weight: bold; padding: 8px 15px; }
     .board-wrap { position: relative; width: 100%; max-width: 1100px; border-radius: 12px; overflow: hidden; border: 2px solid var(--border); background: #14100d; }
     canvas { display: block; width: 100%; height: auto; }
-    .hud-bottom { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; }
+    .hud-bottom { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
     @media (max-width: 860px) { .hud-bottom { grid-template-columns: 1fr; } }
     .panel-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btn-desc { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
     #log { width: 100%; max-width: 1100px; min-height: 36px; background: rgba(14,11,9,0.88); border: 1px solid rgba(212,175,55,0.18); border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #e8dcc4; }
     #tip { position: fixed; display: none; pointer-events: none; z-index: 50; background: rgba(15,12,10,0.96); border: 1px solid var(--gold); border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.4; }
     .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
@@ -88,24 +89,24 @@
 
   <div class="hud-bottom">
     <div>
-      <div class="panel-title">Tropas (Esq. mobiliza · Dir. devolve provisões)</div>
+      <div class="panel-title">Tropas (Clique esq. mobiliza · Clique dir. devolve provisões)</div>
       <div class="btn-row">
-        <button id="u-soldier" type="button" class="sel">Caralhudo (1)</button>
-        <button id="u-flanker" type="button">Colhaozudo (2)</button>
-        <button id="u-archer" type="button">Pintelhudo (2)</button>
-        <button id="u-cannon" type="button">Canhão (2)</button>
-        <button id="u-healer" type="button">Ganzudo (3)</button>
-        <button id="u-buffer" type="button">Rabudo (3)</button>
-        <button id="u-berserker" type="button"><span id="mythic-name">Unidade Mítica (8)</span></button>
+        <button id="u-soldier" type="button" class="sel">Caralhudo (1)<span class="btn-desc">Linha da frente equilibrada</span></button>
+        <button id="u-flanker" type="button">Colhaozudo (2)<span class="btn-desc">Rápido, flanqueia retaguarda</span></button>
+        <button id="u-archer" type="button">Pintelhudo (2)<span class="btn-desc">Ataque à distância</span></button>
+        <button id="u-cannon" type="button">Canhão (2)<span class="btn-desc">Artelharia pesada e lenta</span></button>
+        <button id="u-healer" type="button">Ganzudo (3)<span class="btn-desc">Cura aliados feridos</span></button>
+        <button id="u-buffer" type="button">Rabudo (3)<span class="btn-desc">Aumenta dano e vel. próximos</span></button>
+        <button id="u-berserker" type="button"><span id="mythic-name">Unidade Mítica (8)</span><span class="btn-desc">Colosso com golpe em área</span></button>
       </div>
     </div>
     <div>
       <div class="panel-title">Editos de Sangue (Almas)</div>
       <div class="btn-row">
-        <button id="b1" type="button">Armadura Titânica (15)</button>
-        <button id="b2" type="button">Fúria Fanática (15)</button>
-        <button id="b3" type="button">Recrutamento (20)</button>
-        <button id="b4" type="button">Ira Divina (25)</button>
+        <button id="b1" type="button">Armadura Titânica (15)<span class="btn-desc">+35% Vida · Rival +2 Prov/turno</span></button>
+        <button id="b2" type="button">Fúria Fanática (15)<span class="btn-desc">+25% Vel/Dano · Rival +30% Vida</span></button>
+        <button id="b3" type="button">Recrutamento (20)<span class="btn-desc">+3 Prov · Rival +30% Dano</span></button>
+        <button id="b4" type="button">Ira Divina (25)<span class="btn-desc">Relíquia +Dano · Queima 2x rápido</span></button>
       </div>
     </div>
   </div>
