@@ -205,8 +205,8 @@
       <div class="stat">Mítica: <span id="mythic-cd" class="g">Pronto! (1 / 10 Turnos)</span></div>
     </div>
     <div class="stat-group">
-      <button id="mute-btn" onclick="toggleSound()">🔊 Som: ON</button>
-      <button id="tbtn" onclick="startTurn()">⚔️ INICIAR BATALHA</button>
+      <button id="mute-btn">🔊 Som: ON</button>
+      <button id="tbtn">⚔️ INICIAR BATALHA</button>
     </div>
   </div>
 
@@ -218,22 +218,22 @@
     <div>
       <div class="panel-title">Tropas (Clique esq. mobiliza · Clique dir. na tropa devolve provisões)</div>
       <div class="btn-row">
-        <button id="u-soldier" class="sel" onclick="selUnit('soldier')">Caralhudo (1)</button>
-        <button id="u-flanker" onclick="selUnit('flanker')">Colhaozudo (2)</button>
-        <button id="u-archer" onclick="selUnit('archer')">Pintelhudo (2)</button>
-        <button id="u-cannon" onclick="selUnit('cannon')">Canhão (2)</button>
-        <button id="u-healer" onclick="selUnit('healer')">Ganzudo (3)</button>
-        <button id="u-buffer" onclick="selUnit('buffer')">Rabudo (3)</button>
-        <button id="u-berserker" onclick="selUnit('berserker')"><span id="mythic-name">Unidade Mítica (8)</span></button>
+        <button id="u-soldier" class="sel">Caralhudo (1)</button>
+        <button id="u-flanker">Colhaozudo (2)</button>
+        <button id="u-archer">Pintelhudo (2)</button>
+        <button id="u-cannon">Canhão (2)</button>
+        <button id="u-healer">Ganzudo (3)</button>
+        <button id="u-buffer">Rabudo (3)</button>
+        <button id="u-berserker"><span id="mythic-name">Unidade Mítica (8)</span></button>
       </div>
     </div>
     <div>
       <div class="panel-title">Editos de Sangue (Almas)</div>
       <div class="btn-row">
-        <button id="b1" onclick="edict(side, 1, 15)">Armadura Titânica (15)</button>
-        <button id="b2" onclick="edict(side, 2, 15)">Fúria Fanática (15)</button>
-        <button id="b3" onclick="edict(side, 3, 20)">Recrutamento (20)</button>
-        <button id="b4" onclick="edict(side, 4, 25)">Ira Divina (25)</button>
+        <button id="b1">Armadura Titânica (15)</button>
+        <button id="b2">Fúria Fanática (15)</button>
+        <button id="b3">Recrutamento (20)</button>
+        <button id="b4">Ira Divina (25)</button>
       </div>
     </div>
   </div>
@@ -246,8 +246,8 @@
       <h2>Escolhe a Tua Faç&#227;o</h2>
       <p style="color: var(--muted); font-size: 14px;">Disputa a Relíquia Eterna no campo de batalha e gere Almas e Provisões entre turnos.</p>
       <div class="choice-row">
-        <button onclick="pick('r')" style="border-color: #e74c3c;">🔴 Legião do Grande Zé Bolas</button>
-        <button onclick="pick('b')" style="border-color: #3498db;">🔵 Os Malvados do Café da Vera</button>
+        <button id="pick-r" style="border-color: #e74c3c;">🔴 Legião do Grande Zé Bolas</button>
+        <button id="pick-b" style="border-color: #3498db;">🔵 Os Malvados do Café da Vera</button>
       </div>
     </div>
   </div>
@@ -270,10 +270,10 @@
           Sobreviventes: <span id="rep-bsurv">0</span>
         </div>
       </div>
-      <button id="rep-btn" onclick="closeReport()">AVANÇAR</button>
+      <button id="rep-btn">AVANÇAR</button>
     </div>
   </div>
 
-  <script src="Game.js"></script>
+  <script type="module" src="./game.js"></script>
 </body>
 </html>
